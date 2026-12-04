@@ -1,5 +1,5 @@
 window.BREAKOUT_DASHBOARD_DATA = {
-  "generated_at": "2026-12-03 17:35:29 IST",
+  "generated_at": "2026-12-04 23:57:51 IST",
   "system": {
     "name": "Confirmed Breakout Runner",
     "version": "2.0 (136-Stock Momentum Compounder)",
@@ -8,13 +8,13 @@ window.BREAKOUT_DASHBOARD_DATA = {
   },
   "capital": {
     "initial_pool": 50000.0,
-    "total_equity": 50960.55,
+    "total_equity": 50481.68,
     "cash_balance": 1207.94,
     "invested_capital": 48246.42,
-    "unrealized_pnl_rs": 1506.19,
+    "unrealized_pnl_rs": 1027.32,
     "max_slots": 3,
     "slots_filled": 3,
-    "slot_size": 16986.85
+    "slot_size": 16827.23
   },
   "open_positions": {
     "WELSPUNLIV": {
@@ -28,13 +28,13 @@ window.BREAKOUT_DASHBOARD_DATA = {
       "flag_high": 259.28,
       "target_measured": 299.98,
       "peak_price": 293.9,
-      "current_price": 291.05,
+      "current_price": 283.9,
       "trail_sl_10ema": 254.08,
-      "hold_days": 7,
-      "unrealized_pnl_pct": 11.9,
-      "unrealized_pnl_rs": 1975.2,
+      "hold_days": 8,
+      "unrealized_pnl_pct": 9.15,
+      "unrealized_pnl_rs": 1517.6,
       "order_id": "DRY-BUY-WELSPUNLIV-1795197753",
-      "trail_sl_20ema": 266.88
+      "trail_sl_20ema": 268.5
     },
     "CDSL": {
       "symbol": "CDSL",
@@ -47,13 +47,13 @@ window.BREAKOUT_DASHBOARD_DATA = {
       "flag_high": 1467.8,
       "target_measured": 1632.19,
       "peak_price": 1468.4,
-      "current_price": 1430.3,
+      "current_price": 1434.0,
       "trail_sl_10ema": 1419.0,
-      "hold_days": 2,
-      "unrealized_pnl_pct": -2.9,
-      "unrealized_pnl_rs": -469.01,
+      "hold_days": 3,
+      "unrealized_pnl_pct": -2.65,
+      "unrealized_pnl_rs": -428.31,
       "order_id": "DRY-BUY-CDSL-1796079496",
-      "trail_sl_20ema": 1406.92
+      "trail_sl_20ema": 1409.5
     },
     "UNOMINDA": {
       "symbol": "UNOMINDA",
@@ -65,13 +65,14 @@ window.BREAKOUT_DASHBOARD_DATA = {
       "sl_price": 1346.23,
       "flag_high": 1409.7,
       "target_measured": 1588.51,
-      "peak_price": 1409.7,
-      "current_price": 1430.0,
+      "peak_price": 1441.9,
+      "current_price": 1409.0,
       "trail_sl_10ema": 1379.99,
-      "hold_days": 0,
-      "unrealized_pnl_pct": 0.0,
-      "unrealized_pnl_rs": 0.0,
-      "order_id": "DRY-BUY-UNOMINDA-1796299529"
+      "hold_days": 1,
+      "unrealized_pnl_pct": -0.4,
+      "unrealized_pnl_rs": -61.97,
+      "order_id": "DRY-BUY-UNOMINDA-1796299529",
+      "trail_sl_20ema": 1347.17
     }
   },
   "watchlist": [
@@ -500,6 +501,62 @@ window.BREAKOUT_DASHBOARD_DATA = {
       "risk_pct": 1.77,
       "target_measured": 1275.21,
       "added_at": "2026-12-03 17:35:29"
+    },
+    {
+      "symbol": "UNIONBANK",
+      "shakeout_date": "2026-12-04",
+      "bars_ago": 0,
+      "flag_high": 218.75,
+      "flag_supp": 208.51,
+      "shakeout_low": 204.06,
+      "sl_price": 203.04,
+      "current_close": 208.97,
+      "pole_gain_pct": 21.5,
+      "risk_pct": 2.84,
+      "target_measured": 244.0,
+      "added_at": "2026-12-04 23:57:51"
+    },
+    {
+      "symbol": "ACE",
+      "shakeout_date": "2026-12-04",
+      "bars_ago": 0,
+      "flag_high": 1368.0,
+      "flag_supp": 1319.0,
+      "shakeout_low": 1306.9,
+      "sl_price": 1300.37,
+      "current_close": 1320.7,
+      "pole_gain_pct": 21.2,
+      "risk_pct": 1.54,
+      "target_measured": 1518.93,
+      "added_at": "2026-12-04 23:57:51"
+    },
+    {
+      "symbol": "HDFCBANK",
+      "shakeout_date": "2026-12-04",
+      "bars_ago": 0,
+      "flag_high": 875.0,
+      "flag_supp": 850.1,
+      "shakeout_low": 846.0,
+      "sl_price": 841.77,
+      "current_close": 862.1,
+      "pole_gain_pct": 21.2,
+      "risk_pct": 2.36,
+      "target_measured": 974.03,
+      "added_at": "2026-12-04 23:57:51"
+    },
+    {
+      "symbol": "ASAHIINDIA",
+      "shakeout_date": "2026-12-04",
+      "bars_ago": 0,
+      "flag_high": 1208.9,
+      "flag_supp": 1164.1,
+      "shakeout_low": 1155.0,
+      "sl_price": 1149.22,
+      "current_close": 1164.8,
+      "pole_gain_pct": 21.1,
+      "risk_pct": 1.34,
+      "target_measured": 1345.69,
+      "added_at": "2026-12-04 23:57:51"
     }
   ],
   "closed_trades": [
