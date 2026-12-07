@@ -1,5 +1,5 @@
 window.BREAKOUT_DASHBOARD_DATA = {
-  "generated_at": "2026-12-07 13:02:12 IST",
+  "generated_at": "2026-12-07 16:52:23 IST",
   "system": {
     "name": "Confirmed Breakout Runner",
     "version": "2.0 (136-Stock Momentum Compounder)",
@@ -8,14 +8,14 @@ window.BREAKOUT_DASHBOARD_DATA = {
   },
   "capital": {
     "initial_pool": 50000.0,
-    "total_equity": 50481.68,
+    "total_equity": 50470.78,
     "cash_balance": 1207.94,
     "invested_capital": 48246.42,
-    "unrealized_pnl_rs": 1027.32,
+    "unrealized_pnl_rs": 1016.42,
     "realized_pnl_rs": -545.64,
     "max_slots": 3,
     "slots_filled": 3,
-    "slot_size": 16827.23
+    "slot_size": 16823.59
   },
   "trade_stats": {
     "total_closed": 1,
@@ -36,13 +36,13 @@ window.BREAKOUT_DASHBOARD_DATA = {
       "flag_high": 259.28,
       "target_measured": 299.98,
       "peak_price": 293.9,
-      "current_price": 283.9,
+      "current_price": 284.95,
       "trail_sl_10ema": 254.08,
-      "hold_days": 8,
-      "unrealized_pnl_pct": 9.15,
-      "unrealized_pnl_rs": 1517.6,
+      "hold_days": 9,
+      "unrealized_pnl_pct": 9.55,
+      "unrealized_pnl_rs": 1584.8,
       "order_id": "DRY-BUY-WELSPUNLIV-1795197753",
-      "trail_sl_20ema": 268.5
+      "trail_sl_20ema": 270.06
     },
     "CDSL": {
       "symbol": "CDSL",
@@ -55,13 +55,13 @@ window.BREAKOUT_DASHBOARD_DATA = {
       "flag_high": 1467.8,
       "target_measured": 1632.19,
       "peak_price": 1468.4,
-      "current_price": 1434.0,
+      "current_price": 1416.0,
       "trail_sl_10ema": 1419.0,
-      "hold_days": 3,
-      "unrealized_pnl_pct": -2.65,
-      "unrealized_pnl_rs": -428.31,
+      "hold_days": 4,
+      "unrealized_pnl_pct": -3.88,
+      "unrealized_pnl_rs": -626.31,
       "order_id": "DRY-BUY-CDSL-1796079496",
-      "trail_sl_20ema": 1409.5
+      "trail_sl_20ema": 1410.12
     },
     "UNOMINDA": {
       "symbol": "UNOMINDA",
@@ -74,13 +74,13 @@ window.BREAKOUT_DASHBOARD_DATA = {
       "flag_high": 1409.7,
       "target_measured": 1588.51,
       "peak_price": 1441.9,
-      "current_price": 1409.0,
+      "current_price": 1419.9,
       "trail_sl_10ema": 1379.99,
-      "hold_days": 1,
-      "unrealized_pnl_pct": -0.4,
-      "unrealized_pnl_rs": -61.97,
+      "hold_days": 2,
+      "unrealized_pnl_pct": 0.37,
+      "unrealized_pnl_rs": 57.93,
       "order_id": "DRY-BUY-UNOMINDA-1796299529",
-      "trail_sl_20ema": 1347.17
+      "trail_sl_20ema": 1354.1
     }
   },
   "watchlist": [
@@ -565,6 +565,48 @@ window.BREAKOUT_DASHBOARD_DATA = {
       "risk_pct": 1.34,
       "target_measured": 1345.69,
       "added_at": "2026-12-04 23:57:51"
+    },
+    {
+      "symbol": "EMAMILTD",
+      "shakeout_date": "2026-12-07",
+      "bars_ago": 0,
+      "flag_high": 434.4,
+      "flag_supp": 413.05,
+      "shakeout_low": 411.85,
+      "sl_price": 409.79,
+      "current_close": 420.0,
+      "pole_gain_pct": 20.8,
+      "risk_pct": 2.43,
+      "target_measured": 482.06,
+      "added_at": "2026-12-07 16:52:23"
+    },
+    {
+      "symbol": "ANGELONE",
+      "shakeout_date": "2026-12-07",
+      "bars_ago": 0,
+      "flag_high": 395.0,
+      "flag_supp": 377.05,
+      "shakeout_low": 375.25,
+      "sl_price": 373.37,
+      "current_close": 384.5,
+      "pole_gain_pct": 20.8,
+      "risk_pct": 2.89,
+      "target_measured": 439.49,
+      "added_at": "2026-12-07 16:52:23"
+    },
+    {
+      "symbol": "BLUESTARCO",
+      "shakeout_date": "2026-12-07",
+      "bars_ago": 0,
+      "flag_high": 1814.0,
+      "flag_supp": 1729.3,
+      "shakeout_low": 1726.4,
+      "sl_price": 1717.77,
+      "current_close": 1759.2,
+      "pole_gain_pct": 20.9,
+      "risk_pct": 2.36,
+      "target_measured": 2021.87,
+      "added_at": "2026-12-07 16:52:23"
     }
   ],
   "closed_trades": [
