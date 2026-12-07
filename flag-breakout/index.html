@@ -581,7 +581,7 @@
     <div class="header-actions">
       <div class="status-pill" id="syncPill">
         <span class="status-dot"></span>
-        <span id="apiStatus">AUTORUN 15:18 IST</span>
+        <span id="apiStatus">AUTORUN 15:10 IST</span>
       </div>
       <button class="btn btn-outline" onclick="fetchState()">
         <svg width="13" height="13" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
@@ -673,7 +673,7 @@
               <tbody id="watchlistTableBody">
                 <tr>
                   <td colspan="8" style="text-align:center; color:var(--text-dim); padding:24px;">
-                    No active watchlist setups in queue. Scanner runs daily at 15:18 IST.
+                    No active watchlist setups in queue. Scanner runs daily at 15:10 IST.
                   </td>
                 </tr>
               </tbody>
@@ -956,7 +956,7 @@ Loading live portfolio snapshot...
         wlBody.innerHTML = `
           <tr>
             <td colspan="8" style="text-align:center; color:var(--text-dim); padding:24px;">
-              No active watchlist setups in queue. Scanner runs daily at 15:18 IST.
+              No active watchlist setups in queue. Scanner runs daily at 15:10 IST.
             </td>
           </tr>
         `;
@@ -1034,7 +1034,7 @@ Loading live portfolio snapshot...
         document.getElementById('terminalOutput').innerText =
           `Mode     : ${mode} (Automated Cloud Runner)\n` +
           `Pipeline : Dhruv300305/swing-trader (GitHub Actions)\n` +
-          `Schedule : Mon–Fri @ 15:18 IST\n` +
+          `Schedule : Mon–Fri @ 15:10 IST\n` +
           `Universe : 136 NSE Momentum Leaders (Weekly Rotation)\n` +
           `Last Sync: ${synced}`;
       }
@@ -1066,7 +1066,7 @@ Loading live portfolio snapshot...
         });
         if (!res.ok) throw new Error("HTTP " + res.status);
       } catch (e) {
-        alert("Cloud runs execute automatically via GitHub Actions Mon–Fri at 15:18 IST.");
+        alert("Cloud runs execute automatically via GitHub Actions Mon–Fri at 15:10 IST.");
       }
     }
 
