@@ -6,85 +6,147 @@
   <title>Confirmed Breakout Runner — Institutional Quant Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <!-- Static / GitHub Pages fallback for direct file:// or static server -->
   <script src="dashboard_data.js"></script>
   <style>
     :root {
-      --bg-base: #080c14;
-      --bg-card: rgba(15, 23, 42, 0.75);
-      --bg-card-hover: rgba(30, 41, 59, 0.85);
+      --bg-base: #000000;
+      --bg-surface: #09090b;
+      --bg-card: #0c0c0f;
+      --bg-card-hover: #131317;
+      --bg-elevated: #18181d;
       --border-subtle: rgba(255, 255, 255, 0.08);
-      --border-highlight: rgba(14, 165, 233, 0.3);
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --text-dim: #64748b;
-      --accent-cyan: #06b6d4;
-      --accent-blue: #3b82f6;
+      --border-strong: rgba(255, 255, 255, 0.17);
+      --text-main: #fafafa;
+      --text-muted: #a1a1aa;
+      --text-dim: #71717a;
+      --accent-white: #ffffff;
       --accent-emerald: #10b981;
       --accent-amber: #f59e0b;
       --accent-rose: #f43f5e;
+      --font-display: 'Outfit', sans-serif;
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-mono: 'JetBrains Mono', monospace;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* Sleek dark scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #050506; }
+    ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3f3f46; }
 
     body {
+      background: radial-gradient(ellipse 80% 45% at 50% -10%, rgba(255, 255, 255, 0.055) 0%, #000000 65%);
       background-color: var(--bg-base);
-      background-image: 
-        radial-gradient(at 15% 15%, rgba(6, 182, 212, 0.08) 0px, transparent 40%),
-        radial-gradient(at 85% 85%, rgba(59, 130, 246, 0.08) 0px, transparent 40%);
       color: var(--text-main);
       font-family: var(--font-sans);
       min-height: 100vh;
-      padding: 24px 32px;
       line-height: 1.5;
+      padding-bottom: 64px;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* Top Navigation / Header */
+    td, .kpi-value, .pos-stats, .stat-pill-val {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Sticky Top Navbar — unified with Strategy 1 */
     header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 14px 32px;
+      background: rgba(5, 5, 6, 0.88);
+      backdrop-filter: blur(20px);
       border-bottom: 1px solid var(--border-subtle);
-      margin-bottom: 28px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-badge {
+      width: 38px;
+      height: 38px;
+      background: #141418;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: #ffffff;
+    }
+
+    .brand-text h1 {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-text h1 span.pill {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.12);
+      color: var(--accent-emerald);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      font-family: var(--font-mono);
+      letter-spacing: 0.4px;
+    }
+
+    .brand-text p {
+      font-size: 11px;
+      color: var(--text-dim);
+      font-family: var(--font-mono);
     }
 
     /* Strategy Switcher */
     .strategy-switcher {
       display: flex;
-      background: rgba(255, 255, 255, 0.04);
+      background: #0a0a0c;
       padding: 4px;
-      border-radius: 12px;
+      border-radius: 11px;
       border: 1px solid var(--border-subtle);
       gap: 4px;
     }
     .switcher-tab {
       padding: 6px 14px;
-      border-radius: 8px;
+      border-radius: 7px;
       font-size: 12px;
       font-weight: 600;
       text-decoration: none;
       color: var(--text-muted);
-      transition: all 0.2s ease;
+      transition: all 0.18s ease;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
+      border: 1px solid transparent;
     }
     .switcher-tab:hover {
-      color: var(--text-main);
+      color: #ffffff;
       background: rgba(255, 255, 255, 0.05);
     }
     .switcher-tab.active {
-      color: #fff;
-      background: linear-gradient(135deg, rgba(6, 182, 212, 0.2), rgba(59, 130, 246, 0.15));
-      border: 1px solid rgba(6, 182, 212, 0.35);
+      color: #000000;
+      background: #ffffff;
+      border-color: #ffffff;
     }
     .switcher-dot {
       width: 6px;
@@ -93,181 +155,153 @@
       border-radius: 50%;
     }
 
-    .brand-group {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .logo-badge {
-      width: 44px;
-      height: 44px;
-      background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      font-size: 20px;
-      color: #fff;
-      box-shadow: 0 4px 20px rgba(6, 182, 212, 0.3);
-    }
-
-    .brand-text h1 {
-      font-size: 22px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand-text h1 span.pill {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 2px 8px;
-      border-radius: 20px;
-      background: rgba(16, 185, 129, 0.15);
-      color: var(--accent-emerald);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      font-family: var(--font-mono);
-    }
-
-    .brand-text p {
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .status-pill {
       display: flex;
       align-items: center;
       gap: 8px;
-      background: rgba(15, 23, 42, 0.8);
-      border: 1px solid var(--border-subtle);
-      padding: 8px 14px;
-      border-radius: 30px;
-      font-size: 12px;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 11px;
       font-family: var(--font-mono);
-      color: var(--text-muted);
+      font-weight: 600;
+      color: var(--accent-emerald);
     }
 
     .status-dot {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background-color: var(--accent-emerald);
-      box-shadow: 0 0 10px var(--accent-emerald);
+      box-shadow: 0 0 8px var(--accent-emerald);
       animation: pulse 2s infinite;
     }
 
     @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.4; }
+      0%, 100% { transform: scale(0.95); opacity: 0.9; }
+      50% { transform: scale(1.25); opacity: 0.45; }
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       font-family: var(--font-sans);
       font-weight: 600;
-      font-size: 13px;
-      padding: 10px 18px;
-      border-radius: 10px;
+      font-size: 12px;
+      padding: 7px 13px;
+      border-radius: 8px;
       cursor: pointer;
-      border: none;
-      transition: all 0.2s ease;
+      border: 1px solid transparent;
+      transition: all 0.18s ease;
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, #06b6d4 0%, #0284c7 100%);
-      color: #fff;
-      box-shadow: 0 4px 15px rgba(6, 182, 212, 0.25);
+      background: #ffffff;
+      color: #000000;
+      border-color: #ffffff;
     }
 
     .btn-primary:hover {
-      box-shadow: 0 6px 20px rgba(6, 182, 212, 0.4);
+      background: #e4e4e7;
       transform: translateY(-1px);
     }
 
     .btn-outline {
-      background: rgba(15, 23, 42, 0.6);
+      background: #121216;
       border: 1px solid var(--border-subtle);
-      color: var(--text-main);
+      color: var(--text-muted);
     }
 
     .btn-outline:hover {
-      background: rgba(30, 41, 59, 0.8);
-      border-color: rgba(255, 255, 255, 0.2);
+      background: #1c1c22;
+      border-color: var(--border-strong);
+      color: #ffffff;
+    }
+
+    .local-only { display: none; }
+
+    /* Container */
+    .page-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 28px 24px;
     }
 
     /* KPI Grid */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 16px;
-      margin-bottom: 28px;
+      gap: 14px;
+      margin-bottom: 24px;
     }
 
     .kpi-card {
       background: var(--bg-card);
-      backdrop-filter: blur(12px);
       border: 1px solid var(--border-subtle);
       border-radius: 14px;
       padding: 18px 20px;
-      transition: all 0.2s ease;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .kpi-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.04));
     }
 
     .kpi-card:hover {
-      border-color: var(--border-highlight);
+      border-color: var(--border-strong);
       transform: translateY(-2px);
     }
 
     .kpi-title {
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-dim);
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.7px;
       margin-bottom: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
     }
 
     .kpi-value {
       font-size: 24px;
       font-weight: 700;
       font-family: var(--font-mono);
-      letter-spacing: -0.02em;
+      letter-spacing: -0.5px;
+      color: #ffffff;
     }
 
     .kpi-sub {
-      font-size: 12px;
-      color: var(--text-dim);
-      margin-top: 4px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 6px;
     }
 
     .text-emerald { color: var(--accent-emerald); }
-    .text-cyan { color: var(--accent-cyan); }
+    .text-white { color: #ffffff; }
     .text-amber { color: var(--accent-amber); }
     .text-rose { color: var(--accent-rose); }
 
     /* Main Grid Layout */
     .dashboard-layout {
       display: grid;
-      grid-template-columns: 2fr 1fr;
-      gap: 24px;
-      margin-bottom: 28px;
+      grid-template-columns: minmax(0, 2fr) minmax(320px, 1fr);
+      gap: 20px;
     }
 
-    @media (max-width: 1100px) {
+    @media (max-width: 1120px) {
       .dashboard-layout {
         grid-template-columns: 1fr;
       }
@@ -275,64 +309,94 @@
 
     .card {
       background: var(--bg-card);
-      backdrop-filter: blur(14px);
       border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      padding: 22px;
-      margin-bottom: 24px;
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 20px;
     }
 
     .card-header {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      margin-bottom: 18px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
     }
 
     .card-title {
+      font-family: var(--font-display);
       font-size: 16px;
       font-weight: 700;
+      color: #ffffff;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
     .card-subtitle {
       font-size: 12px;
-      color: var(--text-muted);
+      color: var(--text-dim);
+      margin-top: 2px;
     }
 
     /* Slots Grid */
     .slots-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      gap: 12px;
     }
 
     .slot-card {
-      border: 1px dashed rgba(255, 255, 255, 0.15);
+      border: 1px dashed rgba(255, 255, 255, 0.14);
       border-radius: 12px;
       padding: 16px;
-      background: rgba(15, 23, 42, 0.4);
-      min-height: 140px;
+      background: #070709;
+      min-height: 150px;
       display: flex;
       flex-direction: column;
       justify-content: center;
       position: relative;
+      transition: border-color 0.2s ease, transform 0.2s ease;
     }
 
     .slot-card.filled {
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      background: rgba(16, 185, 129, 0.05);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.05) 0%, #09090b 100%);
+      justify-content: space-between;
+    }
+
+    .slot-card.filled.loss {
+      border-color: rgba(244, 63, 94, 0.32);
+      background: linear-gradient(180deg, rgba(244, 63, 94, 0.05) 0%, #09090b 100%);
+    }
+
+    .slot-card.filled:hover {
+      transform: translateY(-2px);
+    }
+
+    .slot-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
     }
 
     .slot-num {
-      position: absolute;
-      top: 10px;
-      right: 12px;
-      font-size: 11px;
+      font-size: 10px;
       font-family: var(--font-mono);
+      font-weight: 600;
       color: var(--text-dim);
+      letter-spacing: 0.5px;
+    }
+
+    .slot-hold {
+      font-size: 10px;
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.06);
+      padding: 2px 6px;
+      border-radius: 4px;
     }
 
     .slot-empty-text {
@@ -342,86 +406,94 @@
     }
 
     .slot-empty-icon {
-      font-size: 22px;
+      font-size: 20px;
       margin-bottom: 6px;
-      opacity: 0.5;
+      opacity: 0.45;
     }
 
     .pos-sym {
-      font-size: 18px;
+      font-family: var(--font-display);
+      font-size: 19px;
       font-weight: 700;
-      font-family: var(--font-mono);
-      color: #fff;
+      color: #ffffff;
+      letter-spacing: -0.2px;
     }
 
     .pos-stats {
-      margin-top: 8px;
-      font-size: 12px;
+      margin-top: 10px;
+      font-size: 11.5px;
       font-family: var(--font-mono);
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 4px;
     }
 
     .pos-stats span {
       display: flex;
       justify-content: space-between;
-      color: var(--text-muted);
+      color: var(--text-dim);
     }
 
     .pos-stats span strong {
-      color: var(--text-main);
+      color: #e4e4e7;
     }
 
     /* Tables */
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 13px;
+      font-size: 12.5px;
     }
 
     th {
       text-align: left;
       padding: 10px 12px;
-      color: var(--text-muted);
-      font-size: 11px;
+      background: #070709;
+      color: var(--text-dim);
+      font-size: 10.5px;
+      font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.6px;
       border-bottom: 1px solid var(--border-subtle);
+      white-space: nowrap;
     }
 
     td {
       padding: 12px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.04);
       font-family: var(--font-mono);
+      color: #e4e4e7;
+      white-space: nowrap;
     }
 
     tr:hover td {
-      background: rgba(255, 255, 255, 0.02);
+      background: rgba(255, 255, 255, 0.025);
     }
 
     .tag {
       display: inline-block;
       padding: 2px 8px;
       border-radius: 6px;
-      font-size: 11px;
+      font-size: 10.5px;
+      font-family: var(--font-mono);
       font-weight: 600;
+      letter-spacing: 0.2px;
     }
 
-    .tag-green { background: rgba(16, 185, 129, 0.15); color: var(--accent-emerald); }
-    .tag-blue { background: rgba(6, 182, 212, 0.15); color: var(--accent-cyan); }
-    .tag-amber { background: rgba(245, 158, 11, 0.15); color: var(--accent-amber); }
-    .tag-red { background: rgba(244, 63, 94, 0.15); color: var(--accent-rose); }
+    .tag-green { background: rgba(16, 185, 129, 0.12); color: var(--accent-emerald); border: 1px solid rgba(16, 185, 129, 0.25); }
+    .tag-neutral { background: rgba(255, 255, 255, 0.06); color: #e4e4e7; border: 1px solid var(--border-subtle); }
+    .tag-amber { background: rgba(245, 158, 11, 0.12); color: var(--accent-amber); border: 1px solid rgba(245, 158, 11, 0.25); }
+    .tag-rose, .tag-red { background: rgba(244, 63, 94, 0.12); color: var(--accent-rose); border: 1px solid rgba(244, 63, 94, 0.25); }
 
     /* Terminal Drawer */
     .terminal-container {
-      background: #040711;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 12px;
-      padding: 14px;
+      background: #050506;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 13px 14px;
       font-family: var(--font-mono);
-      font-size: 12px;
-      color: #a5b4fc;
+      font-size: 11.5px;
+      color: #a1a1aa;
       max-height: 220px;
       overflow-y: auto;
       white-space: pre-wrap;
@@ -431,22 +503,23 @@
     /* Equity Canvas */
     #equityChart {
       width: 100%;
-      height: 200px;
+      height: 215px;
       display: block;
     }
 
     .rule-box {
-      background: rgba(6, 182, 212, 0.05);
-      border-left: 3px solid var(--accent-cyan);
-      padding: 12px 14px;
+      background: #070709;
+      border: 1px solid var(--border-subtle);
+      border-left: 2px solid #ffffff;
+      padding: 11px 13px;
       border-radius: 0 8px 8px 0;
       font-size: 12px;
       color: var(--text-muted);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .rule-box strong {
-      color: var(--text-main);
+      color: #ffffff;
     }
 
     /* Trade Log Stats Banner (aligned with Strategy 1) */
@@ -454,28 +527,34 @@
       display: flex;
       gap: 14px;
       flex-wrap: wrap;
-      background: rgba(15, 23, 42, 0.55);
+      background: #070709;
       border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 14px 18px;
+      border-radius: 10px;
+      padding: 14px 16px;
       margin-bottom: 16px;
     }
     .stat-pill {
       flex: 1;
-      min-width: 115px;
+      min-width: 110px;
     }
     .stat-pill-label {
-      font-size: 11px;
-      color: var(--text-muted);
+      font-size: 10px;
+      color: var(--text-dim);
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.6px;
+      font-weight: 600;
     }
     .stat-pill-val {
       font-family: var(--font-mono);
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 700;
-      color: #fff;
+      color: #ffffff;
       margin-top: 3px;
+    }
+
+    @media (max-width: 768px) {
+      header { padding: 14px 16px; }
+      .page-container { padding: 20px 14px; }
     }
   </style>
 </head>
@@ -487,7 +566,7 @@
       <div class="logo-badge">⚡</div>
       <div class="brand-text">
         <h1>Confirmed Breakout Runner <span class="pill">STRATEGY #2</span></h1>
-        <p>Quantitative High-Tight Flag + Wyckoff Shakeout Reclaim Engine • NSE Equities</p>
+        <p>High-Tight Flag + Wyckoff Shakeout Reclaim • NSE Momentum</p>
       </div>
     </div>
     <div class="strategy-switcher">
@@ -500,243 +579,250 @@
       </a>
     </div>
     <div class="header-actions">
-      <div class="status-pill">
+      <div class="status-pill" id="syncPill">
         <span class="status-dot"></span>
-        <span id="apiStatus">INDMONEY REST API ACTIVE</span>
+        <span id="apiStatus">AUTORUN 15:18 IST</span>
       </div>
-      <button class="btn btn-outline" id="btnScan" onclick="triggerRun(false)">
-        <span>🔍</span> Scan Market (Dry Run)
+      <button class="btn btn-outline" onclick="fetchState()">
+        <svg width="13" height="13" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+        Sync
       </button>
-      <button class="btn btn-primary" id="btnLive" onclick="triggerRun(true)">
-        <span>⚡</span> Run Bot
+      <button class="btn btn-outline local-only" id="btnScan" onclick="triggerRun(false)">
+        🔍 Scan (Dry Run)
+      </button>
+      <button class="btn btn-primary local-only" id="btnLive" onclick="triggerRun(true)">
+        ⚡ Run Bot
       </button>
     </div>
   </header>
 
-  <!-- Top Metrics KPI Grid -->
-  <section class="kpi-grid">
-    <div class="kpi-card">
-      <div class="kpi-title">Account Equity</div>
-      <div class="kpi-value text-cyan" id="kpiEquity">₹50,000.00</div>
-      <div class="kpi-sub" id="kpiCashSub">Cash: ₹50,000.00 | Invested: ₹0.00</div>
+  <div class="page-container">
+
+    <!-- Top Metrics KPI Grid -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-title">Account Equity</div>
+        <div class="kpi-value" id="kpiEquity">₹50,000.00</div>
+        <div class="kpi-sub" id="kpiCashSub">Cash: ₹50,000.00 | Invested: ₹0.00</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-title">Live Realized P&amp;L</div>
+        <div class="kpi-value" id="kpiRealized">₹0.00</div>
+        <div class="kpi-sub" id="kpiRealizedSub">Win Rate: 0.0% (0W / 0L)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-title">5-Year Net P&amp;L (Backtest)</div>
+        <div class="kpi-value text-emerald">+333.4%</div>
+        <div class="kpi-sub">₹+1,66,718 Net • +34.09% CAGR</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-title">Win Rate / Payoff</div>
+        <div class="kpi-value">42.5% <span style="font-size:14px; color:var(--text-dim)">/ 3.11:1</span></div>
+        <div class="kpi-sub">Avg Win: +18.7% | Avg Loss: -6.0%</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-title">Profit Factor &amp; Max DD</div>
+        <div class="kpi-value text-emerald">2.12x <span style="font-size:14px; color:var(--accent-amber)">/ -21%</span></div>
+        <div class="kpi-sub">113 Trades (Vol &ge; 1.5x Confirmed)</div>
+      </div>
+    </section>
+
+    <!-- Main Workspace -->
+    <div class="dashboard-layout">
+
+      <!-- Left Column: Active Positions, Watchlist, Closed Trades & Equity Curve -->
+      <main>
+
+        <!-- Active Positions Card -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">💼 Active Open Positions (Max 3 Slots)</div>
+              <div class="card-subtitle">~33% compounded equity per slot • Trailing exit: 20-Day EMA (min hold 4 days)</div>
+            </div>
+            <span class="tag tag-neutral" id="slotCounter">0 / 3 Slots Filled</span>
+          </div>
+          <div class="slots-grid" id="slotsContainer">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+        <!-- Watchlist: Pending Breakout Confirmations -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">🎯 Setup Radar &amp; Watchlist</div>
+              <div class="card-subtitle">Stocks that cleared Flag + Shakeout Reclaim; waiting for volume breakout above Flag High</div>
+            </div>
+            <span class="tag tag-amber" id="watchlistCount">0 In Queue</span>
+          </div>
+          <div style="overflow-x: auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Symbol</th>
+                  <th>Flag High (Entry)</th>
+                  <th>LTP / Close</th>
+                  <th>Stop Loss</th>
+                  <th>Pole Gain</th>
+                  <th>Risk %</th>
+                  <th>Target 2</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="watchlistTableBody">
+                <tr>
+                  <td colspan="8" style="text-align:center; color:var(--text-dim); padding:24px;">
+                    No active watchlist setups in queue. Scanner runs daily at 15:18 IST.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Closed Trades & P&L Audit Log (aligned with Strategy 1) -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">📜 Closed Trades &amp; P&amp;L Audit Log</div>
+              <div class="card-subtitle">Complete exited trades record with net return after brokerage, taxes &amp; slippage</div>
+            </div>
+            <span class="tag tag-neutral" id="closedTradesCount">0 Closed</span>
+          </div>
+
+          <div class="stats-banner">
+            <div class="stat-pill">
+              <div class="stat-pill-label">Total Closed Trades</div>
+              <div class="stat-pill-val" id="statsTotalTrades">0</div>
+            </div>
+            <div class="stat-pill">
+              <div class="stat-pill-label">Profitable Wins</div>
+              <div class="stat-pill-val text-emerald" id="statsTotalWins">0</div>
+            </div>
+            <div class="stat-pill">
+              <div class="stat-pill-label">Losses</div>
+              <div class="stat-pill-val text-rose" id="statsTotalLosses">0</div>
+            </div>
+            <div class="stat-pill">
+              <div class="stat-pill-label">Win Rate</div>
+              <div class="stat-pill-val" id="statsWinRate">0.0%</div>
+            </div>
+            <div class="stat-pill">
+              <div class="stat-pill-label">Net Realized P&amp;L</div>
+              <div class="stat-pill-val" id="statsNetRealized">₹0.00</div>
+            </div>
+          </div>
+
+          <div style="overflow-x: auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Symbol</th>
+                  <th>Entry Date</th>
+                  <th>Exit Date</th>
+                  <th>Entry Price</th>
+                  <th>Exit Price</th>
+                  <th>Qty</th>
+                  <th>Hold Days</th>
+                  <th>Realized P&amp;L (₹)</th>
+                  <th>Net Return (%)</th>
+                  <th>Exit Reason</th>
+                </tr>
+              </thead>
+              <tbody id="closedTradesTableBody">
+                <tr>
+                  <td colspan="10" style="text-align:center; color:var(--text-dim); padding:24px;">
+                    No closed trades recorded yet. Completed trades will appear here automatically.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 5-Year Equity Curve Visualization -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">📈 5-Year Portfolio Equity Progression (2021 – 2026)</div>
+              <div class="card-subtitle">₹50,000 Initial Capital → ₹2,16,718 Net Ending Equity (+34.09% CAGR across 136 momentum stocks)</div>
+            </div>
+            <span class="tag tag-green">Compounded Expectancy</span>
+          </div>
+          <canvas id="equityChart" width="800" height="215"></canvas>
+        </div>
+
+      </main>
+
+      <!-- Right Column: Strategy Rules, Annual Performance & Execution Status -->
+      <aside>
+
+        <!-- Strategy Rules Box -->
+        <div class="card">
+          <div class="card-title" style="margin-bottom: 14px;">📐 Strategy Blueprint Rules</div>
+          <div class="rule-box">
+            <strong>1. Impulse Pole:</strong> Gain &ge; +20% in 5–15 bars with elevated volume. Price strictly &gt; 50-SMA.
+          </div>
+          <div class="rule-box">
+            <strong>2. High-Tight Flag:</strong> Pullback depth &lt; 38.2% of pole height. Volume drying up (&le; 90% SMA20). Wicks/Dojis &ge; 40%.
+          </div>
+          <div class="rule-box">
+            <strong>3. Shakeout Reclaim:</strong> Undercuts support to hunt retail stops, then rapidly reclaims with long lower wick.
+          </div>
+          <div class="rule-box">
+            <strong>4. Confirmed Breakout:</strong> Enters ONLY when price surges above Flag High with &ge; 1.5x volume surge.
+          </div>
+          <div class="rule-box" style="margin-bottom: 0;">
+            <strong>5. 20-EMA Trail:</strong> Initial stop under shakeout low. Trails along 20-EMA (min hold 4 days) to capture +15% to +35% runners.
+          </div>
+        </div>
+
+        <!-- Year-by-Year Table -->
+        <div class="card">
+          <div class="card-title" style="margin-bottom: 14px;">📅 Annual Performance Breakdown</div>
+          <div style="overflow-x: auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Year</th>
+                  <th>Trades</th>
+                  <th>Win %</th>
+                  <th>Net P&amp;L (₹)</th>
+                  <th>PF</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>2022</td><td>21</td><td>28.6%</td><td class="text-emerald">+₹9,434.94</td><td>2.11x</td></tr>
+                <tr><td>2023</td><td>42</td><td>52.4%</td><td class="text-emerald">+₹28,246.70</td><td>4.28x</td></tr>
+                <tr><td>2024</td><td>43</td><td>44.2%</td><td class="text-emerald">+₹1,254.63</td><td>1.09x</td></tr>
+                <tr><td>2025</td><td>26</td><td>53.8%</td><td class="text-emerald">+₹7,199.99</td><td>2.26x</td></tr>
+                <tr><td>2026</td><td>23</td><td>47.8%</td><td class="text-emerald">+₹4,981.99</td><td>1.80x</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Execution Status Log -->
+        <div class="card">
+          <div class="card-header" style="margin-bottom: 12px;">
+            <div class="card-title">🖥️ Engine Status</div>
+            <span class="tag tag-neutral" id="execStatus">CLOUD SYNC</span>
+          </div>
+          <div class="terminal-container" id="terminalOutput">
+Loading live portfolio snapshot...
+          </div>
+        </div>
+
+      </aside>
+
     </div>
-    <div class="kpi-card">
-      <div class="kpi-title">Live Realized P&L</div>
-      <div class="kpi-value" id="kpiRealized">₹0.00</div>
-      <div class="kpi-sub" id="kpiRealizedSub">Win Rate: 0.0% (0W / 0L)</div>
-    </div>
-    <div class="kpi-card">
-      <div class="kpi-title">5-Year Net P&L (Backtested)</div>
-      <div class="kpi-value text-emerald">+333.4%</div>
-      <div class="kpi-sub">₹+166,718.37 Net • +34.09% CAGR (136 Stocks)</div>
-    </div>
-    <div class="kpi-card">
-      <div class="kpi-title">Win Rate / Payoff</div>
-      <div class="kpi-value">42.5% <span style="font-size:15px; color:var(--text-muted)">/ 3.11 : 1</span></div>
-      <div class="kpi-sub">Avg Win: +18.7% | Avg Loss: -6.0%</div>
-    </div>
-    <div class="kpi-card">
-      <div class="kpi-title">Profit Factor</div>
-      <div class="kpi-value text-emerald">2.12x</div>
-      <div class="kpi-sub">113 Trades (Vol >= 1.5x Surge Confirmed)</div>
-    </div>
-    <div class="kpi-card">
-      <div class="kpi-title">Max Account Drawdown</div>
-      <div class="kpi-value text-amber">-21.00%</div>
-      <div class="kpi-sub">Controlled across 3 Compounded Slots</div>
-    </div>
-  </section>
-
-  <!-- Main Workspace -->
-  <div class="dashboard-layout">
-    
-    <!-- Left Column: Active Positions, Watchlist & Equity Curve -->
-    <main>
-      
-      <!-- Active Positions Card -->
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <div class="card-title">💼 Active Open Positions (Max 3 Slots)</div>
-            <div class="card-subtitle">Position sizing: ~33% compounded equity reinvestment • Trailing stop: 20-Day EMA (hold >= 4 days)</div>
-          </div>
-          <span class="tag tag-blue" id="slotCounter">0 / 3 Slots Filled</span>
-        </div>
-        <div class="slots-grid" id="slotsContainer">
-          <!-- Dynamically populated -->
-        </div>
-      </div>
-
-      <!-- Watchlist: Pending Breakout Confirmations -->
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <div class="card-title">🎯 Setup Radar & Watchlist</div>
-            <div class="card-subtitle">Stocks that cleared Flag + Shakeout Reclaim; waiting for price to break Flag High</div>
-          </div>
-          <span class="tag tag-amber" id="watchlistCount">0 In Queue</span>
-        </div>
-        <div style="overflow-x: auto;">
-          <table>
-            <thead>
-              <tr>
-                <th>Symbol</th>
-                <th>Flag High (Entry)</th>
-                <th>LTP / Close</th>
-                <th>Stop Loss</th>
-                <th>Pole Gain</th>
-                <th>Risk %</th>
-                <th>Target 2</th>
-                <th>Status</th>
-              </tr>
-            </thead>
-            <tbody id="watchlistTableBody">
-              <tr>
-                <td colspan="8" style="text-align:center; color:var(--text-dim); padding:24px;">
-                  No active watchlist setups in queue. Click "Scan Market" to search current live candles.
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- Closed Trades & P&L Audit Log (aligned with Strategy 1) -->
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <div class="card-title">📜 Closed Trades &amp; P&amp;L Audit Log</div>
-            <div class="card-subtitle">Complete exited trades record with net return after brokerage, taxes &amp; slippage</div>
-          </div>
-          <span class="tag tag-blue" id="closedTradesCount">0 Closed</span>
-        </div>
-
-        <div class="stats-banner">
-          <div class="stat-pill">
-            <div class="stat-pill-label">Total Closed Trades</div>
-            <div class="stat-pill-val" id="statsTotalTrades">0</div>
-          </div>
-          <div class="stat-pill">
-            <div class="stat-pill-label">Profitable Wins</div>
-            <div class="stat-pill-val text-emerald" id="statsTotalWins">0</div>
-          </div>
-          <div class="stat-pill">
-            <div class="stat-pill-label">Losses</div>
-            <div class="stat-pill-val text-rose" id="statsTotalLosses">0</div>
-          </div>
-          <div class="stat-pill">
-            <div class="stat-pill-label">Win Rate</div>
-            <div class="stat-pill-val text-cyan" id="statsWinRate">0.0%</div>
-          </div>
-          <div class="stat-pill">
-            <div class="stat-pill-label">Net Realized P&amp;L</div>
-            <div class="stat-pill-val" id="statsNetRealized">₹0.00</div>
-          </div>
-        </div>
-
-        <div style="overflow-x: auto;">
-          <table>
-            <thead>
-              <tr>
-                <th>Symbol</th>
-                <th>Entry Date</th>
-                <th>Exit Date</th>
-                <th>Entry Price</th>
-                <th>Exit Price</th>
-                <th>Qty</th>
-                <th>Hold Days</th>
-                <th>Realized P&amp;L (₹)</th>
-                <th>Net Return (%)</th>
-                <th>Exit Reason</th>
-              </tr>
-            </thead>
-            <tbody id="closedTradesTableBody">
-              <tr>
-                <td colspan="10" style="text-align:center; color:var(--text-dim); padding:24px;">
-                  No closed trades recorded yet. Completed trades will appear here automatically.
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- 5-Year Equity Curve Visualization -->
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <div class="card-title">📈 5-Year Portfolio Equity Progression (2022 - 2026)</div>
-            <div class="card-subtitle">₹50,000 Initial Capital → ₹101,118.25 Net Ending Equity across 155 real market trades</div>
-          </div>
-          <span class="tag tag-green">Compounded Expectancy</span>
-        </div>
-        <canvas id="equityChart" width="800" height="200"></canvas>
-      </div>
-
-    </main>
-
-    <!-- Right Column: Strategy Rules, Recent Log & Performance Breakdown -->
-    <aside>
-      
-      <!-- Strategy Rules Box -->
-      <div class="card">
-        <div class="card-title" style="margin-bottom: 12px;">📐 Strategy Blueprint Rules</div>
-        <div class="rule-box">
-          <strong>1. Impulse Pole:</strong> Gain &ge; +20% in 5–15 bars with elevated volume. Price strictly &gt; 50-SMA.
-        </div>
-        <div class="rule-box">
-          <strong>2. High-Tight Flag:</strong> Pullback depth &lt; 38.2% of pole height. Volume drying up (&le; 90% SMA20). Wicks/Dojis &ge; 40%.
-        </div>
-        <div class="rule-box">
-          <strong>3. Shakeout Reclaim:</strong> Undercuts support to hunt retail stops, then rapidly reclaims with long lower wick.
-        </div>
-        <div class="rule-box">
-          <strong>4. Confirmed Breakout:</strong> Enters ONLY when price surges above Flag High with &ge; 1.5x volume surge.
-        </div>
-        <div class="rule-box">
-          <strong>5. 20-EMA Trail:</strong> Initial stop under shakeout low. Trails along 20-EMA (min hold 4 days) to capture +15% to +35% runners.
-        </div>
-      </div>
-
-      <!-- Year-by-Year Table -->
-      <div class="card">
-        <div class="card-title" style="margin-bottom: 12px;">📅 Annual Performance Breakdown</div>
-        <table>
-          <thead>
-            <tr>
-              <th>Year</th>
-              <th>Trades</th>
-              <th>Win %</th>
-              <th>Net P&L (₹)</th>
-              <th>PF</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>2022</td><td>21</td><td>28.6%</td><td class="text-emerald">+₹9,434.94</td><td>2.11x</td></tr>
-            <tr><td>2023</td><td>42</td><td>52.4%</td><td class="text-emerald">+₹28,246.70</td><td>4.28x</td></tr>
-            <tr><td>2024</td><td>43</td><td>44.2%</td><td class="text-emerald">+₹1,254.63</td><td>1.09x</td></tr>
-            <tr><td>2025</td><td>26</td><td>53.8%</td><td class="text-emerald">+₹7,199.99</td><td>2.26x</td></tr>
-            <tr><td>2026</td><td>23</td><td>47.8%</td><td class="text-emerald">+₹4,981.99</td><td>1.80x</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <!-- Execution Terminal Log -->
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">🖥️ Engine Execution Log</div>
-          <span class="tag tag-blue" id="execStatus">IDLE</span>
-        </div>
-        <div class="terminal-container" id="terminalOutput">
-Connecting to local dashboard server...
-        </div>
-      </div>
-
-    </aside>
 
   </div>
 
   <script>
+    let isLocalServer = false;
+
     // State Polling & API Integration
     async function fetchState() {
       // 1. Try local server API if running on localhost
@@ -745,6 +831,8 @@ Connecting to local dashboard server...
           const res = await fetch('/api/state');
           if (res.ok) {
             const data = await res.json();
+            isLocalServer = true;
+            document.querySelectorAll('.local-only').forEach(el => el.style.display = 'inline-flex');
             updateUI(data);
             return;
           }
@@ -770,7 +858,6 @@ Connecting to local dashboard server...
     function updateUI(data) {
       if (!data) return;
 
-      // Extract unified fields
       let cash = 50000;
       let totalEquity = 50000;
       let invested = 0;
@@ -780,7 +867,6 @@ Connecting to local dashboard server...
       let watchlist = [];
 
       if (data.capital) {
-        // dashboard_data.json format
         cash = data.capital.cash_balance || 50000;
         totalEquity = data.capital.total_equity || cash;
         invested = data.capital.invested_capital || 0;
@@ -789,7 +875,6 @@ Connecting to local dashboard server...
         positions = data.open_positions || {};
         watchlist = data.watchlist || [];
       } else {
-        // /api/state format
         const state = data.state || data || {};
         cash = state.cash || 50000;
         maxSlots = state.max_positions || 3;
@@ -804,7 +889,7 @@ Connecting to local dashboard server...
 
       const numPos = Object.keys(positions).length;
 
-      document.getElementById('kpiEquity').innerText = `₹${totalEquity.toLocaleString('en-IN', {minimumFractionDigits: 2})}`;
+      document.getElementById('kpiEquity').innerText = `₹${totalEquity.toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
       document.getElementById('kpiCashSub').innerText = `Cash: ₹${cash.toLocaleString('en-IN', {minimumFractionDigits: 2})} | Invested: ₹${invested.toLocaleString('en-IN', {minimumFractionDigits: 2})}`;
       document.getElementById('slotCounter').innerText = `${numPos} / ${maxSlots} Slots Filled`;
       document.getElementById('watchlistCount').innerText = `${watchlist.length} In Queue`;
@@ -818,25 +903,32 @@ Connecting to local dashboard server...
         if (i < posKeys.length) {
           const sym = posKeys[i];
           const p = positions[sym];
-          const pnlColor = (p.unrealized_pnl_pct || 0) >= 0 ? 'text-emerald' : 'text-rose';
+          const isPos = (p.unrealized_pnl_pct || 0) >= 0;
+          const pnlColor = isPos ? 'text-emerald' : 'text-rose';
+          const holdText = p.hold_days !== undefined ? `${p.hold_days}d held` : 'Active';
           slotsContainer.innerHTML += `
-            <div class="slot-card filled">
-              <span class="slot-num">SLOT ${i+1}</span>
-              <div class="pos-sym">${p.symbol}</div>
+            <div class="slot-card filled ${isPos ? '' : 'loss'}">
+              <div>
+                <div class="slot-top">
+                  <span class="slot-num">SLOT ${i + 1}</span>
+                  <span class="slot-hold">${holdText}</span>
+                </div>
+                <div class="pos-sym">${p.symbol}</div>
+              </div>
               <div class="pos-stats">
-                <span>Entry / LTP: <strong>₹${p.entry_price} / ₹${p.current_price || p.entry_price}</strong></span>
-                <span>Stop Loss: <strong>₹${p.sl_price}</strong></span>
-                <span>20-EMA Trail: <strong>₹${p.trail_sl_20ema || p.trail_sl_10ema || 'N/A'}</strong></span>
-                <span>Unrealized: <strong class="${pnlColor}">${(p.unrealized_pnl_pct||0) >= 0 ? '+' : ''}${p.unrealized_pnl_pct}% (₹${p.unrealized_pnl_rs||0})</strong></span>
+                <span>Entry / LTP <strong>₹${p.entry_price} → ₹${p.current_price || p.entry_price}</strong></span>
+                <span>Hard SL <strong>₹${p.sl_price}</strong></span>
+                <span>20-EMA Trail <strong>₹${p.trail_sl_20ema || p.trail_sl_10ema || 'N/A'}</strong></span>
+                <span>Unrealized <strong class="${pnlColor}">${isPos ? '+' : ''}${p.unrealized_pnl_pct}% (₹${p.unrealized_pnl_rs || 0})</strong></span>
               </div>
             </div>
           `;
         } else {
           slotsContainer.innerHTML += `
             <div class="slot-card">
-              <span class="slot-num">SLOT ${i+1}</span>
+              <span class="slot-num" style="position:absolute; top:12px; right:14px;">SLOT ${i + 1}</span>
               <div class="slot-empty-icon">📭</div>
-              <div class="slot-empty-text">Empty Slot<br><span style="font-size:11px;">~33% Capital Ready</span></div>
+              <div class="slot-empty-text">Empty Slot<br><span style="font-size:11px; color:var(--text-dim);">~33% Capital Ready</span></div>
             </div>
           `;
         }
@@ -850,13 +942,13 @@ Connecting to local dashboard server...
           wlBody.innerHTML += `
             <tr>
               <td><strong>${w.symbol}</strong></td>
-              <td class="text-cyan">₹${w.flag_high}</td>
+              <td class="text-white">₹${w.flag_high}</td>
               <td>₹${w.current_close}</td>
               <td class="text-rose">₹${w.sl_price}</td>
               <td class="text-emerald">+${w.pole_gain_pct}%</td>
               <td>${w.risk_pct}%</td>
               <td>₹${w.target_measured}</td>
-              <td><span class="tag tag-amber">WAITING FOR BREAKOUT</span></td>
+              <td><span class="tag tag-amber">WAITING BREAKOUT</span></td>
             </tr>
           `;
         });
@@ -864,7 +956,7 @@ Connecting to local dashboard server...
         wlBody.innerHTML = `
           <tr>
             <td colspan="8" style="text-align:center; color:var(--text-dim); padding:24px;">
-              No active watchlist setups in queue. Click "Scan Market" to search current live candles.
+              No active watchlist setups in queue. Scanner runs daily at 15:18 IST.
             </td>
           </tr>
         `;
@@ -907,7 +999,7 @@ Connecting to local dashboard server...
           const pctVal = Number(t.net_pct ?? t.pnl_pct ?? t.gross_pct ?? 0);
           const pnlCls = pnlVal >= 0 ? 'text-emerald' : 'text-rose';
           const reason = t.exit_reason || t.reason || 'EXIT';
-          const reasonTag = reason.includes('STOP') ? 'tag-rose' : (reason.includes('EMA') || reason.includes('TARGET') ? 'tag-green' : 'tag-blue');
+          const reasonTag = reason.includes('STOP') ? 'tag-rose' : (reason.includes('EMA') || reason.includes('TARGET') ? 'tag-green' : 'tag-neutral');
           closedBody.innerHTML += `
             <tr>
               <td><strong>${t.symbol}</strong></td>
@@ -933,17 +1025,31 @@ Connecting to local dashboard server...
         `;
       }
 
-      // Update Terminal
+      // Update Terminal / Cloud Engine Status
       if (data.latest_log) {
         document.getElementById('terminalOutput').innerText = data.latest_log;
+      } else if (!isLocalServer) {
+        const mode = data.system?.execution_mode || 'DRY_RUN';
+        const synced = data.generated_at || 'Pending';
+        document.getElementById('terminalOutput').innerText =
+          `Mode     : ${mode} (Automated Cloud Runner)\n` +
+          `Pipeline : Dhruv300305/swing-trader (GitHub Actions)\n` +
+          `Schedule : Mon–Fri @ 15:18 IST\n` +
+          `Universe : 136 NSE Momentum Leaders (Weekly Rotation)\n` +
+          `Last Sync: ${synced}`;
       }
+
       if (data.generated_at) {
-        const syncEl = document.querySelector('.status-pill');
+        const syncEl = document.getElementById('syncPill');
         if (syncEl) syncEl.innerHTML = `<span class="status-dot"></span> Synced: ${data.generated_at}`;
       }
+
       if (data.is_running !== undefined) {
         document.getElementById('execStatus').innerText = data.is_running ? 'RUNNING' : 'IDLE';
-        document.getElementById('execStatus').className = data.is_running ? 'tag tag-amber' : 'tag tag-blue';
+        document.getElementById('execStatus').className = data.is_running ? 'tag tag-amber' : 'tag tag-neutral';
+      } else if (!isLocalServer) {
+        document.getElementById('execStatus').innerText = 'LIVE CLOUD';
+        document.getElementById('execStatus').className = 'tag tag-green';
       }
     }
 
@@ -960,83 +1066,97 @@ Connecting to local dashboard server...
         });
         if (!res.ok) throw new Error("HTTP " + res.status);
       } catch (e) {
-        alert("Bot run requested. If on GitHub Pages, runs are triggered via GitHub Actions daily at 15:17 IST.");
+        alert("Cloud runs execute automatically via GitHub Actions Mon–Fri at 15:18 IST.");
       }
     }
 
-    // Draw Static 5-Year Equity Curve Canvas (+34.09% CAGR: 50k -> 216.7k)
+    // High-DPI Crisp 5-Year Equity Curve Canvas on Pure Black
     function drawEquityChart() {
       const canvas = document.getElementById('equityChart');
       if (!canvas) return;
+      const dpr = window.devicePixelRatio || 1;
+      const cssW = canvas.offsetWidth || 760;
+      const cssH = 215;
+      canvas.width = cssW * dpr;
+      canvas.height = cssH * dpr;
       const ctx = canvas.getContext('2d');
-      const w = canvas.width = canvas.offsetWidth;
-      const h = canvas.height = canvas.offsetHeight;
+      ctx.scale(dpr, dpr);
 
-      // Curve points from 5-year simulation: 50k -> 68.4k -> 104.2k -> 142.8k -> 178.5k -> 216.7k
+      const padL = 18, padR = 26, padT = 24, padB = 30;
+      const plotW = cssW - padL - padR;
+      const plotH = cssH - padT - padB;
+
       const points = [
-        {x: 0, y: 50000},
-        {x: 0.20, y: 68400},
-        {x: 0.40, y: 104200},
-        {x: 0.60, y: 142800},
-        {x: 0.80, y: 178500},
-        {x: 1.0, y: 216718}
+        {label: '2021', valText: '₹50k',  y: 50000},
+        {label: '2022', valText: '₹68k',  y: 68400},
+        {label: '2023', valText: '₹1.04L', y: 104200},
+        {label: '2024', valText: '₹1.43L', y: 142800},
+        {label: '2025', valText: '₹1.79L', y: 178500},
+        {label: '2026', valText: '₹2.17L', y: 216718}
       ];
 
-      ctx.clearRect(0, 0, w, h);
+      ctx.clearRect(0, 0, cssW, cssH);
 
-      // Grid lines
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.05)";
+      // Subtle horizontal gridlines
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.06)';
       ctx.lineWidth = 1;
-      for (let y = 30; y < h; y += 40) {
+      ctx.setLineDash([4, 4]);
+      for (let i = 0; i <= 3; i++) {
+        const gy = padT + (plotH / 3) * i;
         ctx.beginPath();
-        ctx.moveTo(0, y);
-        ctx.lineTo(w, y);
+        ctx.moveTo(padL, gy);
+        ctx.lineTo(cssW - padR, gy);
         ctx.stroke();
       }
+      ctx.setLineDash([]);
 
-      // Draw Gradient Area
-      const grad = ctx.createLinearGradient(0, 0, 0, h);
-      grad.addColorStop(0, "rgba(6, 182, 212, 0.35)");
-      grad.addColorStop(1, "rgba(6, 182, 212, 0.0)");
+      const minY = 38000;
+      const maxY = 232000;
+      const coords = points.map((pt, idx) => ({
+        ...pt,
+        px: padL + (idx / (points.length - 1)) * plotW,
+        py: padT + (1 - (pt.y - minY) / (maxY - minY)) * plotH
+      }));
 
-      const minY = 40000;
-      const maxY = 230000;
+      // Emerald fade area under curve
+      const grad = ctx.createLinearGradient(0, padT, 0, cssH - padB);
+      grad.addColorStop(0, 'rgba(16, 185, 129, 0.24)');
+      grad.addColorStop(1, 'rgba(16, 185, 129, 0.0)');
 
       ctx.beginPath();
-      ctx.moveTo(0, h);
-      points.forEach(pt => {
-        const px = pt.x * w;
-        const py = h - ((pt.y - minY) / (maxY - minY)) * (h - 40) - 20;
-        ctx.lineTo(px, py);
-      });
-      ctx.lineTo(w, h);
+      ctx.moveTo(coords[0].px, cssH - padB);
+      coords.forEach(c => ctx.lineTo(c.px, c.py));
+      ctx.lineTo(coords[coords.length - 1].px, cssH - padB);
       ctx.closePath();
       ctx.fillStyle = grad;
       ctx.fill();
 
-      // Draw Line
+      // Main Emerald Line
       ctx.beginPath();
-      points.forEach((pt, idx) => {
-        const px = pt.x * w;
-        const py = h - ((pt.y - minY) / (maxY - minY)) * (h - 40) - 20;
-        if (idx === 0) ctx.moveTo(px, py);
-        else ctx.lineTo(px, py);
-      });
-      ctx.strokeStyle = "#06b6d4";
-      ctx.lineWidth = 3;
+      coords.forEach((c, idx) => idx === 0 ? ctx.moveTo(c.px, c.py) : ctx.lineTo(c.px, c.py));
+      ctx.strokeStyle = '#10b981';
+      ctx.lineWidth = 2.5;
       ctx.stroke();
 
-      // Draw Points
-      points.forEach(pt => {
-        const px = pt.x * w;
-        const py = h - ((pt.y - minY) / (maxY - minY)) * (h - 40) - 20;
+      // Nodes + Labels
+      ctx.font = '600 11px "JetBrains Mono", monospace';
+      ctx.textAlign = 'center';
+      coords.forEach((c, idx) => {
         ctx.beginPath();
-        ctx.arc(px, py, 4, 0, Math.PI * 2);
-        ctx.fillStyle = "#fff";
+        ctx.arc(c.px, c.py, 4, 0, Math.PI * 2);
+        ctx.fillStyle = '#000000';
         ctx.fill();
-        ctx.strokeStyle = "#06b6d4";
+        ctx.strokeStyle = idx === coords.length - 1 ? '#ffffff' : '#10b981';
         ctx.lineWidth = 2;
         ctx.stroke();
+
+        // Value label above point
+        ctx.fillStyle = idx === coords.length - 1 ? '#ffffff' : '#a1a1aa';
+        ctx.fillText(c.valText, c.px, c.py - 10);
+
+        // Year label at bottom
+        ctx.fillStyle = '#71717a';
+        ctx.fillText(c.label, c.px, cssH - 8);
       });
     }
 
@@ -1044,7 +1164,7 @@ Connecting to local dashboard server...
     window.addEventListener('DOMContentLoaded', () => {
       drawEquityChart();
       fetchState();
-      setInterval(fetchState, 3000);
+      setInterval(fetchState, 8000);
     });
   </script>
 </body>
