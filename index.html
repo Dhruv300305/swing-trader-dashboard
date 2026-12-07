@@ -472,7 +472,7 @@
       <div class="brand-icon">🏛️</div>
       <div>
         <div class="brand-title">Techno-Funda Connors Terminal</div>
-        <div style="font-size: 11px; color: var(--text-dim);" id="nav-last-sync">Pristine Leaders + Connors RSI(2) Mean Reversion</div>
+        <div style="font-size: 11px; color: var(--text-dim);" id="nav-last-sync">Dynamic 7-Pillar RS Leaders + Connors RSI(2) Mean Reversion</div>
       </div>
     </div>
     <div class="strategy-switcher">
@@ -525,15 +525,32 @@
 
     <!-- Tab Bar -->
     <div class="tab-bar">
-      <button class="tab-btn active" onclick="switchTab('radar')">🌟 Pristine 12 Radar</button>
-      <button class="tab-btn" onclick="switchTab('positions')">📈 Active Swing Holdings</button>
-      <button class="tab-btn" onclick="switchTab('trades')">📜 Closed Trades & P&L History</button>
-      <button class="tab-btn" onclick="switchTab('concall')">🎙️ Deep Concall Intelligence</button>
-      <button class="tab-btn" onclick="switchTab('matrix')">📊 3-Year Strategy Matrix</button>
+      <button class="tab-btn active" onclick="switchTab('radar', this)">📡 Approved Universe Radar</button>
+      <button class="tab-btn" onclick="switchTab('positions', this)">📈 Active Swing Holdings</button>
+      <button class="tab-btn" onclick="switchTab('trades', this)">📜 Closed Trades & P&L History</button>
+      <button class="tab-btn" onclick="switchTab('matrix', this)">📊 3-Year Strategy Matrix</button>
     </div>
 
-    <!-- TAB 1: Radar Grid -->
+    <!-- TAB 1: Live Dynamic Approved Universe Radar -->
     <div id="tab-radar">
+      <div class="stats-banner" id="universe-meta-banner" style="margin-bottom: 18px;">
+        <div class="stat-pill">
+          <div class="stat-pill-label">Approved 7-Pillar Universe</div>
+          <div class="stat-pill-val" id="meta-approved-count" style="color: var(--accent-cyan);">0 Stocks</div>
+        </div>
+        <div class="stat-pill">
+          <div class="stat-pill-label">RSI(2) &le; 10 Entry Zone</div>
+          <div class="stat-pill-val" id="meta-entry-count" style="color: var(--accent-emerald);">0 Ready</div>
+        </div>
+        <div class="stat-pill">
+          <div class="stat-pill-label">Above 50-DMA Uptrend</div>
+          <div class="stat-pill-val" id="meta-uptrend-count">0 Stocks</div>
+        </div>
+        <div class="stat-pill">
+          <div class="stat-pill-label">Dynamic RS Rotation</div>
+          <div class="stat-pill-val" id="meta-dyn-sync" style="font-size: 14px; color: var(--text-muted);">Weekly Sync</div>
+        </div>
+      </div>
       <div class="stock-grid" id="radar-cards-container">
         <!-- Rendered by JS -->
       </div>
@@ -620,14 +637,7 @@
       </div>
     </div>
 
-    <!-- TAB 4: Concall Explorer -->
-    <div id="tab-concall" class="hide">
-      <div class="stock-grid" id="concall-cards-container">
-        <!-- Rendered by JS -->
-      </div>
-    </div>
-
-    <!-- TAB 5: 3-Year Strategy Matrix -->
+    <!-- TAB 4: 3-Year Strategy Matrix -->
     <div id="tab-matrix" class="hide">
       <div class="table-card">
         <div class="table-header">
@@ -731,47 +741,82 @@
       document.getElementById('kpi-realized-val').innerText = (realGain >= 0 ? '+' : '') + '₹' + realGain.toLocaleString('en-IN', {minimumFractionDigits: 2});
       document.getElementById('kpi-realized-sub').innerText = `Win Rate: ${p.win_rate || 0}% (${p.winning_trades_count || 0}W / ${(p.closed_trades_count || 0) - (p.winning_trades_count || 0)}L)`;
 
-      // Pristine 12 Radar Cards
+      // Live Dynamic Approved Universe Radar Cards
+      const universeList = data.approved_universe || data.pristine_12 || [];
+      const meta = data.universe_meta || {};
+      const entryZoneCount = universeList.filter(s => s.signal_status === 'ENTRY_ZONE').length;
+      const uptrendCount = universeList.filter(s => s.above_sma50).length;
+
+      document.getElementById('meta-approved-count').innerText = `${universeList.length} Stocks (Score ≥ 7.0)`;
+      document.getElementById('meta-entry-count').innerText = `${entryZoneCount} Ready`;
+      document.getElementById('meta-uptrend-count').innerText = `${uptrendCount} / ${universeList.length}`;
+      if (meta.dynamic_updated_at) {
+        document.getElementById('meta-dyn-sync').innerText = `${meta.dynamic_updated_at.split(' ')[0]} (${meta.dynamic_rs_count || 30} RS)`;
+      }
+
       const radarContainer = document.getElementById('radar-cards-container');
       radarContainer.innerHTML = '';
-      data.pristine_12.forEach(stock => {
-        const concallHighlight = stock.order_book_quotes[0] || stock.growth_quotes[0] || stock.margin_quotes[0] || "Order book visibility strong with robust sector capex tailwinds.";
-        
+      universeList.forEach(stock => {
+        const rsi2 = (stock.rsi2 !== undefined && stock.rsi2 !== null) ? Number(stock.rsi2) : 50;
+        const rsiColor = rsi2 <= 10 ? 'var(--accent-emerald)' : (rsi2 <= 25 ? 'var(--accent-cyan)' : (rsi2 >= 70 ? 'var(--accent-amber)' : '#fff'));
+        const statusMap = {
+          'ENTRY_ZONE': { cls: 'bullish', label: '🎯 RSI(2) ≤ 10 Entry Zone' },
+          'HELD': { cls: 'bullish', label: '💼 Holding In Portfolio' },
+          'APPROACHING': { cls: 'bullish', label: '⚡ Pullback Approaching' },
+          'UPTREND': { cls: 'neutral', label: '🟢 Above 50-DMA' },
+          'BELOW_50DMA': { cls: 'neutral', label: '⚪ Below 50-DMA' }
+        };
+        const badge = statusMap[stock.signal_status] || { cls: 'neutral', label: '⚪ Monitoring' };
+        const revGrowth = (stock.rev_growth_yoy !== undefined && stock.rev_growth_yoy !== 'N/A') ? `${stock.rev_growth_yoy}%` : '—';
+        const patGrowth = (stock.pat_growth_yoy !== undefined && stock.pat_growth_yoy !== 'N/A') ? `${stock.pat_growth_yoy}%` : '—';
+        const sma50Text = stock.sma50 ? `₹${Number(stock.sma50).toLocaleString('en-IN')}` : '—';
+        const rsTag = stock.rs_score ? ` • RS ${stock.rs_score}` : '';
+
         const card = document.createElement('div');
         card.className = 'stock-card';
         card.innerHTML = `
           <div class="stock-header">
             <div>
               <div class="stock-symbol">${stock.symbol}</div>
-              <div style="font-size: 11px; color: var(--accent-cyan); font-weight: 500; margin-top: 2px;">ROCE: ${stock.roce}% | ROE: ${stock.roe}%</div>
+              <div style="font-size: 11px; color: var(--accent-cyan); font-weight: 500; margin-top: 2px;">${stock.source || '7-Pillar Approved'}${rsTag}</div>
             </div>
-            <div class="score-badge">${stock.funda_score.toFixed(2)} / 10</div>
+            <div class="score-badge">${Number(stock.funda_score || 7.0).toFixed(2)} / 10</div>
           </div>
           <div class="stock-price-row">
-            <div class="stock-ltp">₹${stock.ltp.toLocaleString('en-IN')}</div>
-            <div class="stock-change ${stock.change_pct >= 0 ? 'pos' : 'neg'}">${stock.change_pct >= 0 ? '+' : ''}${stock.change_pct}%</div>
+            <div class="stock-ltp">₹${Number(stock.ltp || 0).toLocaleString('en-IN')}</div>
+            <div class="stock-change ${(stock.change_pct || 0) >= 0 ? 'pos' : 'neg'}">${(stock.change_pct || 0) >= 0 ? '+' : ''}${stock.change_pct || 0}%</div>
           </div>
           <div class="metric-pills">
             <div class="pill">
+              <div class="pill-label">RSI(2)</div>
+              <div class="pill-val" style="color: ${rsiColor};">${rsi2.toFixed(1)}</div>
+            </div>
+            <div class="pill">
+              <div class="pill-label">50-DMA</div>
+              <div class="pill-val">${sma50Text}</div>
+            </div>
+            <div class="pill">
               <div class="pill-label">P/E</div>
-              <div class="pill-val">${stock.pe}</div>
-            </div>
-            <div class="pill">
-              <div class="pill-label">FII %</div>
-              <div class="pill-val">${stock.fii}%</div>
-            </div>
-            <div class="pill">
-              <div class="pill-label">20-EMA</div>
-              <div class="pill-val">₹${stock.ema20}</div>
+              <div class="pill-val">${stock.pe !== undefined ? stock.pe : '—'}</div>
             </div>
           </div>
-          <div class="concall-snippet">
-            <span class="concall-tag">🎙️ Concall Highlight</span>
-            "${concallHighlight.length > 120 ? concallHighlight.substring(0, 120) + '...' : concallHighlight}"
+          <div class="metric-pills" style="margin-top: 8px;">
+            <div class="pill">
+              <div class="pill-label">ROCE / ROE</div>
+              <div class="pill-val" style="font-size: 11.5px;">${stock.roce ?? '—'}% / ${stock.roe ?? '—'}%</div>
+            </div>
+            <div class="pill">
+              <div class="pill-label">Rev YoY</div>
+              <div class="pill-val" style="font-size: 11.5px;">${revGrowth}</div>
+            </div>
+            <div class="pill">
+              <div class="pill-label">PAT YoY</div>
+              <div class="pill-val" style="font-size: 11.5px;">${patGrowth}</div>
+            </div>
           </div>
-          <div class="tech-status-row">
-            <span>Weekly: <strong style="color: var(--accent-emerald);">${stock.weekly_trend}</strong></span>
-            <span class="status-badge ${stock.near_20ema ? 'bullish' : 'neutral'}">${stock.near_20ema ? '🎯 20-EMA Squeeze' : '⚪ Monitoring'}</span>
+          <div class="tech-status-row" style="margin-top: 12px;">
+            <span>50-DMA: <strong style="color: ${stock.above_sma50 ? 'var(--accent-emerald)' : 'var(--accent-rose)'};">${stock.above_sma50 ? 'BULLISH' : 'BELOW'}</strong></span>
+            <span class="status-badge ${badge.cls}">${badge.label}</span>
           </div>
         `;
         radarContainer.appendChild(card);
@@ -781,7 +826,7 @@
       const posTableBody = document.getElementById('positions-table-body');
       posTableBody.innerHTML = '';
       if (!p.active_positions || p.active_positions.length === 0) {
-        posTableBody.innerHTML = `<tr><td colspan="10" style="text-align: center; color: var(--text-dim); padding: 30px;">No open positions currently. Bot scans daily at 15:18 IST for RSI(2) &le; 10 panic pullbacks in Pristine Leaders.</td></tr>`;
+        posTableBody.innerHTML = `<tr><td colspan="10" style="text-align: center; color: var(--text-dim); padding: 30px;">No open positions currently. Bot scans daily at 15:18 IST for RSI(2) &le; 10 panic pullbacks in Approved 7-Pillar Leaders.</td></tr>`;
       } else {
         p.active_positions.forEach(pos => {
           const row = document.createElement('tr');
@@ -801,10 +846,10 @@
         });
       }
 
-      // Closed Trades History
+      // Closed Trades History (newest first)
       const closedBody = document.getElementById('closed-trades-body');
       closedBody.innerHTML = '';
-      const closedList = p.closed_trades || [];
+      const closedList = (p.closed_trades || []).slice().reverse();
 
       document.getElementById('stats-total-trades').innerText = closedList.length;
       const wins = closedList.filter(t => (t.pnl || t.net_pnl || 0) > 0).length;
@@ -837,36 +882,13 @@
           closedBody.appendChild(row);
         });
       }
-
-      // Concall Cards
-      const concallContainer = document.getElementById('concall-cards-container');
-      concallContainer.innerHTML = '';
-      data.pristine_12.forEach(stock => {
-        const concallCard = document.createElement('div');
-        concallCard.className = 'stock-card';
-        concallCard.innerHTML = `
-          <div class="stock-header">
-            <div class="stock-symbol">${stock.symbol}</div>
-            <div style="font-size: 12px; color: var(--accent-cyan); font-family: var(--font-mono);">${stock.concall_words.toLocaleString()} Words Parsed</div>
-          </div>
-          <div style="margin-bottom: 12px; font-size: 13px; font-weight: 600; color: var(--text-muted);">📋 Order Book & Revenue Visibility:</div>
-          <ul style="padding-left: 18px; font-size: 12px; color: #cbd5e1; line-height: 1.5; margin-bottom: 14px;">
-            ${stock.order_book_quotes.map(q => `<li style="margin-bottom: 6px;">"${q}"</li>`).join('') || '<li>Order pipeline strong across key business segments.</li>'}
-          </ul>
-          <div style="margin-bottom: 8px; font-size: 13px; font-weight: 600; color: var(--text-muted);">🏭 Margin & Capex Guidance:</div>
-          <ul style="padding-left: 18px; font-size: 12px; color: #cbd5e1; line-height: 1.5;">
-            ${stock.capex_quotes.map(q => `<li style="margin-bottom: 6px;">"${q}"</li>`).join('') || '<li>Capex program progressing on schedule with internal accruals.</li>'}
-          </ul>
-        `;
-        concallContainer.appendChild(concallCard);
-      });
     }
 
-    function switchTab(tabId) {
+    function switchTab(tabId, btnEl) {
       document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-      event.target.classList.add('active');
+      if (btnEl) btnEl.classList.add('active');
 
-      ['radar', 'positions', 'trades', 'concall', 'matrix'].forEach(id => {
+      ['radar', 'positions', 'trades', 'matrix'].forEach(id => {
         const el = document.getElementById('tab-' + id);
         if (el) el.classList.add('hide');
       });

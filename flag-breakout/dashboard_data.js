@@ -1,5 +1,5 @@
 window.BREAKOUT_DASHBOARD_DATA = {
-  "generated_at": "2026-12-04 23:57:51 IST",
+  "generated_at": "2026-12-07 13:02:12 IST",
   "system": {
     "name": "Confirmed Breakout Runner",
     "version": "2.0 (136-Stock Momentum Compounder)",
@@ -12,9 +12,17 @@ window.BREAKOUT_DASHBOARD_DATA = {
     "cash_balance": 1207.94,
     "invested_capital": 48246.42,
     "unrealized_pnl_rs": 1027.32,
+    "realized_pnl_rs": -545.64,
     "max_slots": 3,
     "slots_filled": 3,
     "slot_size": 16827.23
+  },
+  "trade_stats": {
+    "total_closed": 1,
+    "wins": 0,
+    "losses": 1,
+    "win_rate": 0.0,
+    "realized_pnl_rs": -545.64
   },
   "open_positions": {
     "WELSPUNLIV": {

@@ -448,6 +448,35 @@
     .rule-box strong {
       color: var(--text-main);
     }
+
+    /* Trade Log Stats Banner (aligned with Strategy 1) */
+    .stats-banner {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+    }
+    .stat-pill {
+      flex: 1;
+      min-width: 115px;
+    }
+    .stat-pill-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .stat-pill-val {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+      margin-top: 3px;
+    }
   </style>
 </head>
 <body>
@@ -490,6 +519,11 @@
       <div class="kpi-title">Account Equity</div>
       <div class="kpi-value text-cyan" id="kpiEquity">₹50,000.00</div>
       <div class="kpi-sub" id="kpiCashSub">Cash: ₹50,000.00 | Invested: ₹0.00</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-title">Live Realized P&L</div>
+      <div class="kpi-value" id="kpiRealized">₹0.00</div>
+      <div class="kpi-sub" id="kpiRealizedSub">Win Rate: 0.0% (0W / 0L)</div>
     </div>
     <div class="kpi-card">
       <div class="kpi-title">5-Year Net P&L (Backtested)</div>
@@ -567,6 +601,66 @@
         </div>
       </div>
 
+      <!-- Closed Trades & P&L Audit Log (aligned with Strategy 1) -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">📜 Closed Trades &amp; P&amp;L Audit Log</div>
+            <div class="card-subtitle">Complete exited trades record with net return after brokerage, taxes &amp; slippage</div>
+          </div>
+          <span class="tag tag-blue" id="closedTradesCount">0 Closed</span>
+        </div>
+
+        <div class="stats-banner">
+          <div class="stat-pill">
+            <div class="stat-pill-label">Total Closed Trades</div>
+            <div class="stat-pill-val" id="statsTotalTrades">0</div>
+          </div>
+          <div class="stat-pill">
+            <div class="stat-pill-label">Profitable Wins</div>
+            <div class="stat-pill-val text-emerald" id="statsTotalWins">0</div>
+          </div>
+          <div class="stat-pill">
+            <div class="stat-pill-label">Losses</div>
+            <div class="stat-pill-val text-rose" id="statsTotalLosses">0</div>
+          </div>
+          <div class="stat-pill">
+            <div class="stat-pill-label">Win Rate</div>
+            <div class="stat-pill-val text-cyan" id="statsWinRate">0.0%</div>
+          </div>
+          <div class="stat-pill">
+            <div class="stat-pill-label">Net Realized P&amp;L</div>
+            <div class="stat-pill-val" id="statsNetRealized">₹0.00</div>
+          </div>
+        </div>
+
+        <div style="overflow-x: auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Symbol</th>
+                <th>Entry Date</th>
+                <th>Exit Date</th>
+                <th>Entry Price</th>
+                <th>Exit Price</th>
+                <th>Qty</th>
+                <th>Hold Days</th>
+                <th>Realized P&amp;L (₹)</th>
+                <th>Net Return (%)</th>
+                <th>Exit Reason</th>
+              </tr>
+            </thead>
+            <tbody id="closedTradesTableBody">
+              <tr>
+                <td colspan="10" style="text-align:center; color:var(--text-dim); padding:24px;">
+                  No closed trades recorded yet. Completed trades will appear here automatically.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
       <!-- 5-Year Equity Curve Visualization -->
       <div class="card">
         <div class="card-header">
@@ -588,19 +682,19 @@
       <div class="card">
         <div class="card-title" style="margin-bottom: 12px;">📐 Strategy Blueprint Rules</div>
         <div class="rule-box">
-          <strong>1. Impulse Pole:</strong> Gain $\ge +20\%$ in 5-15 bars with elevated volume. Price strictly $> 50$-SMA.
+          <strong>1. Impulse Pole:</strong> Gain &ge; +20% in 5–15 bars with elevated volume. Price strictly &gt; 50-SMA.
         </div>
         <div class="rule-box">
-          <strong>2. High-Tight Flag:</strong> Pullback depth $< 38.2\%$ of pole height. Volume drying up ($\le 90\%$ SMA20). Wicks/Dojis $\ge 40\%$.
+          <strong>2. High-Tight Flag:</strong> Pullback depth &lt; 38.2% of pole height. Volume drying up (&le; 90% SMA20). Wicks/Dojis &ge; 40%.
         </div>
         <div class="rule-box">
           <strong>3. Shakeout Reclaim:</strong> Undercuts support to hunt retail stops, then rapidly reclaims with long lower wick.
         </div>
         <div class="rule-box">
-          <strong>4. Confirmed Breakout:</strong> Enters ONLY when price surges above Flag High within 1 to 4 sessions.
+          <strong>4. Confirmed Breakout:</strong> Enters ONLY when price surges above Flag High with &ge; 1.5x volume surge.
         </div>
         <div class="rule-box">
-          <strong>5. 10-EMA Trail:</strong> Initial stop under shakeout low. Trails along 10-EMA to capture $+15\%$ to $+35\%$ monster runners!
+          <strong>5. 20-EMA Trail:</strong> Initial stop under shakeout low. Trails along 20-EMA (min hold 4 days) to capture +15% to +35% runners.
         </div>
       </div>
 
@@ -771,6 +865,69 @@ Connecting to local dashboard server...
           <tr>
             <td colspan="8" style="text-align:center; color:var(--text-dim); padding:24px;">
               No active watchlist setups in queue. Click "Scan Market" to search current live candles.
+            </td>
+          </tr>
+        `;
+      }
+
+      // Update Closed Trades & P&L Audit Log (newest first)
+      const closedList = (data.closed_trades || data.recent_trades || []).slice().reverse();
+      const totalClosed = closedList.length;
+      const wins = closedList.filter(t => Number(t.pnl_rs ?? t.pnl ?? 0) > 0).length;
+      const losses = totalClosed - wins;
+      const winRate = totalClosed > 0 ? ((wins / totalClosed) * 100).toFixed(1) : '0.0';
+      const netRealized = closedList.reduce((acc, t) => acc + Number(t.pnl_rs ?? t.pnl ?? 0), 0);
+
+      const realizedPrefix = netRealized >= 0 ? '+' : '';
+      const realizedColor = netRealized >= 0 ? 'var(--accent-emerald)' : 'var(--accent-rose)';
+      const kpiRealEl = document.getElementById('kpiRealized');
+      if (kpiRealEl) {
+        kpiRealEl.innerText = `${realizedPrefix}₹${netRealized.toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+        kpiRealEl.style.color = realizedColor;
+      }
+      const kpiRealSub = document.getElementById('kpiRealizedSub');
+      if (kpiRealSub) {
+        kpiRealSub.innerText = `Win Rate: ${winRate}% (${wins}W / ${losses}L)`;
+      }
+
+      document.getElementById('closedTradesCount').innerText = `${totalClosed} Closed`;
+      document.getElementById('statsTotalTrades').innerText = totalClosed;
+      document.getElementById('statsTotalWins').innerText = wins;
+      document.getElementById('statsTotalLosses').innerText = losses;
+      document.getElementById('statsWinRate').innerText = `${winRate}%`;
+      const netStatEl = document.getElementById('statsNetRealized');
+      netStatEl.innerText = `${realizedPrefix}₹${netRealized.toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+      netStatEl.style.color = realizedColor;
+
+      const closedBody = document.getElementById('closedTradesTableBody');
+      if (closedList.length > 0) {
+        closedBody.innerHTML = '';
+        closedList.forEach(t => {
+          const pnlVal = Number(t.pnl_rs ?? t.pnl ?? 0);
+          const pctVal = Number(t.net_pct ?? t.pnl_pct ?? t.gross_pct ?? 0);
+          const pnlCls = pnlVal >= 0 ? 'text-emerald' : 'text-rose';
+          const reason = t.exit_reason || t.reason || 'EXIT';
+          const reasonTag = reason.includes('STOP') ? 'tag-rose' : (reason.includes('EMA') || reason.includes('TARGET') ? 'tag-green' : 'tag-blue');
+          closedBody.innerHTML += `
+            <tr>
+              <td><strong>${t.symbol}</strong></td>
+              <td>${t.entry_date || '-'}</td>
+              <td>${t.exit_date || '-'}</td>
+              <td>₹${t.entry_price !== undefined ? Number(t.entry_price).toFixed(2) : '-'}</td>
+              <td>₹${t.exit_price !== undefined ? Number(t.exit_price).toFixed(2) : '-'}</td>
+              <td>${t.qty ?? '-'}</td>
+              <td>${t.hold_days !== undefined ? t.hold_days + 'd' : '-'}</td>
+              <td class="${pnlCls}" style="font-weight:700;">${pnlVal >= 0 ? '+' : ''}₹${pnlVal.toFixed(2)}</td>
+              <td class="${pnlCls}" style="font-weight:700;">${pctVal >= 0 ? '+' : ''}${pctVal.toFixed(2)}%</td>
+              <td><span class="tag ${reasonTag}">${reason}</span></td>
+            </tr>
+          `;
+        });
+      } else {
+        closedBody.innerHTML = `
+          <tr>
+            <td colspan="10" style="text-align:center; color:var(--text-dim); padding:24px;">
+              No closed trades recorded yet. Completed trades will appear here automatically.
             </td>
           </tr>
         `;
