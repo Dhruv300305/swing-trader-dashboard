@@ -1,5 +1,5 @@
 window.BREAKOUT_DASHBOARD_DATA = {
-  "generated_at": "2026-12-07 16:52:23 IST",
+  "generated_at": "2026-12-08 15:10:53 IST",
   "system": {
     "name": "Confirmed Breakout Runner",
     "version": "2.0 (136-Stock Momentum Compounder)",
@@ -8,14 +8,14 @@ window.BREAKOUT_DASHBOARD_DATA = {
   },
   "capital": {
     "initial_pool": 50000.0,
-    "total_equity": 50470.78,
+    "total_equity": 50680.58,
     "cash_balance": 1207.94,
     "invested_capital": 48246.42,
-    "unrealized_pnl_rs": 1016.42,
+    "unrealized_pnl_rs": 1226.22,
     "realized_pnl_rs": -545.64,
     "max_slots": 3,
     "slots_filled": 3,
-    "slot_size": 16823.59
+    "slot_size": 16893.53
   },
   "trade_stats": {
     "total_closed": 1,
@@ -36,13 +36,13 @@ window.BREAKOUT_DASHBOARD_DATA = {
       "flag_high": 259.28,
       "target_measured": 299.98,
       "peak_price": 293.9,
-      "current_price": 284.95,
+      "current_price": 287.3,
       "trail_sl_10ema": 254.08,
-      "hold_days": 9,
-      "unrealized_pnl_pct": 9.55,
-      "unrealized_pnl_rs": 1584.8,
+      "hold_days": 10,
+      "unrealized_pnl_pct": 10.46,
+      "unrealized_pnl_rs": 1735.2,
       "order_id": "DRY-BUY-WELSPUNLIV-1795197753",
-      "trail_sl_20ema": 270.06
+      "trail_sl_20ema": 271.71
     },
     "CDSL": {
       "symbol": "CDSL",
@@ -55,13 +55,13 @@ window.BREAKOUT_DASHBOARD_DATA = {
       "flag_high": 1467.8,
       "target_measured": 1632.19,
       "peak_price": 1468.4,
-      "current_price": 1416.0,
+      "current_price": 1411.2,
       "trail_sl_10ema": 1419.0,
-      "hold_days": 4,
-      "unrealized_pnl_pct": -3.88,
-      "unrealized_pnl_rs": -626.31,
+      "hold_days": 5,
+      "unrealized_pnl_pct": -4.21,
+      "unrealized_pnl_rs": -679.11,
       "order_id": "DRY-BUY-CDSL-1796079496",
-      "trail_sl_20ema": 1410.12
+      "trail_sl_20ema": 1410.22
     },
     "UNOMINDA": {
       "symbol": "UNOMINDA",
@@ -73,14 +73,14 @@ window.BREAKOUT_DASHBOARD_DATA = {
       "sl_price": 1346.23,
       "flag_high": 1409.7,
       "target_measured": 1588.51,
-      "peak_price": 1441.9,
-      "current_price": 1419.9,
+      "peak_price": 1456.5,
+      "current_price": 1430.1,
       "trail_sl_10ema": 1379.99,
-      "hold_days": 2,
-      "unrealized_pnl_pct": 0.37,
-      "unrealized_pnl_rs": 57.93,
+      "hold_days": 3,
+      "unrealized_pnl_pct": 1.1,
+      "unrealized_pnl_rs": 170.13,
       "order_id": "DRY-BUY-UNOMINDA-1796299529",
-      "trail_sl_20ema": 1354.1
+      "trail_sl_20ema": 1361.34
     }
   },
   "watchlist": [
