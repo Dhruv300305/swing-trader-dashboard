@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08 15:10:53 IST",
+  "generated_at": "2026-12-09 15:10:55 IST",
   "system": {
     "name": "Confirmed Breakout Runner",
     "version": "2.0 (136-Stock Momentum Compounder)",
@@ -8,14 +8,14 @@
   },
   "capital": {
     "initial_pool": 50000.0,
-    "total_equity": 50680.58,
+    "total_equity": 51040.68,
     "cash_balance": 1207.94,
     "invested_capital": 48246.42,
-    "unrealized_pnl_rs": 1226.22,
+    "unrealized_pnl_rs": 1586.32,
     "realized_pnl_rs": -545.64,
     "max_slots": 3,
     "slots_filled": 3,
-    "slot_size": 16893.53
+    "slot_size": 17013.56
   },
   "trade_stats": {
     "total_closed": 1,
@@ -36,13 +36,13 @@
       "flag_high": 259.28,
       "target_measured": 299.98,
       "peak_price": 293.9,
-      "current_price": 287.3,
+      "current_price": 291.5,
       "trail_sl_10ema": 254.08,
-      "hold_days": 10,
-      "unrealized_pnl_pct": 10.46,
-      "unrealized_pnl_rs": 1735.2,
+      "hold_days": 11,
+      "unrealized_pnl_pct": 12.08,
+      "unrealized_pnl_rs": 2004.0,
       "order_id": "DRY-BUY-WELSPUNLIV-1795197753",
-      "trail_sl_20ema": 271.71
+      "trail_sl_20ema": 273.6
     },
     "CDSL": {
       "symbol": "CDSL",
@@ -55,13 +55,13 @@
       "flag_high": 1467.8,
       "target_measured": 1632.19,
       "peak_price": 1468.4,
-      "current_price": 1411.2,
+      "current_price": 1424.7,
       "trail_sl_10ema": 1419.0,
-      "hold_days": 5,
-      "unrealized_pnl_pct": -4.21,
-      "unrealized_pnl_rs": -679.11,
+      "hold_days": 6,
+      "unrealized_pnl_pct": -3.29,
+      "unrealized_pnl_rs": -530.61,
       "order_id": "DRY-BUY-CDSL-1796079496",
-      "trail_sl_20ema": 1410.22
+      "trail_sl_20ema": 1411.17
     },
     "UNOMINDA": {
       "symbol": "UNOMINDA",
@@ -74,13 +74,13 @@
       "flag_high": 1409.7,
       "target_measured": 1588.51,
       "peak_price": 1456.5,
-      "current_price": 1430.1,
+      "current_price": 1424.9,
       "trail_sl_10ema": 1379.99,
-      "hold_days": 3,
-      "unrealized_pnl_pct": 1.1,
-      "unrealized_pnl_rs": 170.13,
+      "hold_days": 4,
+      "unrealized_pnl_pct": 0.73,
+      "unrealized_pnl_rs": 112.93,
       "order_id": "DRY-BUY-UNOMINDA-1796299529",
-      "trail_sl_20ema": 1361.34
+      "trail_sl_20ema": 1367.64
     }
   },
   "watchlist": [
@@ -607,6 +607,48 @@
       "risk_pct": 2.36,
       "target_measured": 2021.87,
       "added_at": "2026-12-07 16:52:23"
+    },
+    {
+      "symbol": "LEMONTREE",
+      "shakeout_date": "2026-12-08",
+      "bars_ago": 1,
+      "flag_high": 129.99,
+      "flag_supp": 122.94,
+      "shakeout_low": 122.21,
+      "sl_price": 121.6,
+      "current_close": 123.02,
+      "pole_gain_pct": 20.4,
+      "risk_pct": 1.48,
+      "target_measured": 143.8,
+      "added_at": "2026-12-09 15:10:55"
+    },
+    {
+      "symbol": "EIHOTEL",
+      "shakeout_date": "2026-12-09",
+      "bars_ago": 0,
+      "flag_high": 362.0,
+      "flag_supp": 350.0,
+      "shakeout_low": 342.35,
+      "sl_price": 340.64,
+      "current_close": 349.5,
+      "pole_gain_pct": 20.2,
+      "risk_pct": 2.54,
+      "target_measured": 401.91,
+      "added_at": "2026-12-09 15:10:55"
+    },
+    {
+      "symbol": "DEEPAKFERT",
+      "shakeout_date": "2026-12-09",
+      "bars_ago": 0,
+      "flag_high": 1548.4,
+      "flag_supp": 1486.9,
+      "shakeout_low": 1474.4,
+      "sl_price": 1467.03,
+      "current_close": 1484.5,
+      "pole_gain_pct": 22.6,
+      "risk_pct": 1.18,
+      "target_measured": 1730.21,
+      "added_at": "2026-12-09 15:10:55"
     }
   ],
   "closed_trades": [
