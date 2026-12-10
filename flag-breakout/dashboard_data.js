@@ -1,5 +1,5 @@
 window.BREAKOUT_DASHBOARD_DATA = {
-  "generated_at": "2026-12-09 15:10:55 IST",
+  "generated_at": "2026-12-10 15:10:46 IST",
   "system": {
     "name": "Confirmed Breakout Runner",
     "version": "2.0 (136-Stock Momentum Compounder)",
@@ -8,14 +8,14 @@ window.BREAKOUT_DASHBOARD_DATA = {
   },
   "capital": {
     "initial_pool": 50000.0,
-    "total_equity": 51040.68,
+    "total_equity": 50956.08,
     "cash_balance": 1207.94,
     "invested_capital": 48246.42,
-    "unrealized_pnl_rs": 1586.32,
+    "unrealized_pnl_rs": 1501.72,
     "realized_pnl_rs": -545.64,
     "max_slots": 3,
     "slots_filled": 3,
-    "slot_size": 17013.56
+    "slot_size": 16985.36
   },
   "trade_stats": {
     "total_closed": 1,
@@ -35,14 +35,14 @@ window.BREAKOUT_DASHBOARD_DATA = {
       "sl_price": 242.14,
       "flag_high": 259.28,
       "target_measured": 299.98,
-      "peak_price": 293.9,
-      "current_price": 291.5,
+      "peak_price": 295.95,
+      "current_price": 290.9,
       "trail_sl_10ema": 254.08,
-      "hold_days": 11,
-      "unrealized_pnl_pct": 12.08,
-      "unrealized_pnl_rs": 2004.0,
+      "hold_days": 12,
+      "unrealized_pnl_pct": 11.85,
+      "unrealized_pnl_rs": 1965.6,
       "order_id": "DRY-BUY-WELSPUNLIV-1795197753",
-      "trail_sl_20ema": 273.6
+      "trail_sl_20ema": 275.28
     },
     "CDSL": {
       "symbol": "CDSL",
@@ -55,13 +55,13 @@ window.BREAKOUT_DASHBOARD_DATA = {
       "flag_high": 1467.8,
       "target_measured": 1632.19,
       "peak_price": 1468.4,
-      "current_price": 1424.7,
+      "current_price": 1433.4,
       "trail_sl_10ema": 1419.0,
-      "hold_days": 6,
-      "unrealized_pnl_pct": -3.29,
-      "unrealized_pnl_rs": -530.61,
+      "hold_days": 7,
+      "unrealized_pnl_pct": -2.69,
+      "unrealized_pnl_rs": -434.91,
       "order_id": "DRY-BUY-CDSL-1796079496",
-      "trail_sl_20ema": 1411.17
+      "trail_sl_20ema": 1414.0
     },
     "UNOMINDA": {
       "symbol": "UNOMINDA",
@@ -74,13 +74,13 @@ window.BREAKOUT_DASHBOARD_DATA = {
       "flag_high": 1409.7,
       "target_measured": 1588.51,
       "peak_price": 1456.5,
-      "current_price": 1424.9,
+      "current_price": 1412.0,
       "trail_sl_10ema": 1379.99,
-      "hold_days": 4,
-      "unrealized_pnl_pct": 0.73,
-      "unrealized_pnl_rs": 112.93,
+      "hold_days": 5,
+      "unrealized_pnl_pct": -0.19,
+      "unrealized_pnl_rs": -28.97,
       "order_id": "DRY-BUY-UNOMINDA-1796299529",
-      "trail_sl_20ema": 1367.64
+      "trail_sl_20ema": 1372.28
     }
   },
   "watchlist": [
@@ -649,6 +649,20 @@ window.BREAKOUT_DASHBOARD_DATA = {
       "risk_pct": 1.18,
       "target_measured": 1730.21,
       "added_at": "2026-12-09 15:10:55"
+    },
+    {
+      "symbol": "URBANCO",
+      "shakeout_date": "2026-12-10",
+      "bars_ago": 0,
+      "flag_high": 201.0,
+      "flag_supp": 187.08,
+      "shakeout_low": 186.0,
+      "sl_price": 185.07,
+      "current_close": 187.0,
+      "pole_gain_pct": 25.7,
+      "risk_pct": 1.03,
+      "target_measured": 227.71,
+      "added_at": "2026-12-10 15:10:45"
     }
   ],
   "closed_trades": [
