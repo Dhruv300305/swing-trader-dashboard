@@ -1,5 +1,5 @@
 window.BREAKOUT_DASHBOARD_DATA = {
-  "generated_at": "2026-12-14 15:13:09 IST",
+  "generated_at": "2026-12-15 15:11:02 IST",
   "system": {
     "name": "Confirmed Breakout Runner",
     "version": "2.0 (136-Stock Momentum Compounder)",
@@ -8,14 +8,14 @@ window.BREAKOUT_DASHBOARD_DATA = {
   },
   "capital": {
     "initial_pool": 50000.0,
-    "total_equity": 50181.39,
+    "total_equity": 51196.53,
     "cash_balance": 528.94,
     "invested_capital": 48033.02,
-    "unrealized_pnl_rs": 1619.43,
+    "unrealized_pnl_rs": 2634.57,
     "realized_pnl_rs": -1438.04,
     "max_slots": 3,
     "slots_filled": 3,
-    "slot_size": 16727.13
+    "slot_size": 17065.51
   },
   "trade_stats": {
     "total_closed": 2,
@@ -35,14 +35,14 @@ window.BREAKOUT_DASHBOARD_DATA = {
       "sl_price": 242.14,
       "flag_high": 259.28,
       "target_measured": 299.98,
-      "peak_price": 295.95,
-      "current_price": 285.6,
+      "peak_price": 302.85,
+      "current_price": 291.85,
       "trail_sl_10ema": 254.08,
-      "hold_days": 14,
-      "unrealized_pnl_pct": 9.8,
-      "unrealized_pnl_rs": 1626.4,
+      "hold_days": 15,
+      "unrealized_pnl_pct": 12.21,
+      "unrealized_pnl_rs": 2026.4,
       "order_id": "DRY-BUY-WELSPUNLIV-1795197753",
-      "trail_sl_20ema": 276.97
+      "trail_sl_20ema": 278.3
     },
     "UNOMINDA": {
       "symbol": "UNOMINDA",
@@ -55,13 +55,13 @@ window.BREAKOUT_DASHBOARD_DATA = {
       "flag_high": 1409.7,
       "target_measured": 1588.51,
       "peak_price": 1475.7,
-      "current_price": 1414.0,
+      "current_price": 1453.2,
       "trail_sl_10ema": 1379.99,
-      "hold_days": 7,
-      "unrealized_pnl_pct": -0.04,
-      "unrealized_pnl_rs": -6.97,
+      "hold_days": 8,
+      "unrealized_pnl_pct": 2.74,
+      "unrealized_pnl_rs": 424.23,
       "order_id": "DRY-BUY-UNOMINDA-1796299529",
-      "trail_sl_20ema": 1381.75
+      "trail_sl_20ema": 1388.85
     },
     "DELHIVERY": {
       "symbol": "DELHIVERY",
@@ -73,13 +73,14 @@ window.BREAKOUT_DASHBOARD_DATA = {
       "sl_price": 449.74,
       "flag_high": 468.6,
       "target_measured": 520.76,
-      "peak_price": 468.6,
-      "current_price": 468.35,
+      "peak_price": 481.0,
+      "current_price": 475.65,
       "trail_sl_10ema": 463.73,
-      "hold_days": 0,
-      "unrealized_pnl_pct": 0.0,
-      "unrealized_pnl_rs": 0.0,
-      "order_id": "DRY-BUY-DELHIVERY-1797241389"
+      "hold_days": 1,
+      "unrealized_pnl_pct": 1.15,
+      "unrealized_pnl_rs": 183.94,
+      "order_id": "DRY-BUY-DELHIVERY-1797241389",
+      "trail_sl_20ema": 458.28
     }
   },
   "watchlist": [
@@ -453,6 +454,20 @@ window.BREAKOUT_DASHBOARD_DATA = {
       "risk_pct": 2.8,
       "target_measured": 1717.4,
       "added_at": "2026-12-14 15:13:09"
+    },
+    {
+      "symbol": "HAL",
+      "shakeout_date": "2026-12-15",
+      "bars_ago": 0,
+      "flag_high": 5696.0,
+      "flag_supp": 5425.0,
+      "shakeout_low": 5394.5,
+      "sl_price": 5367.53,
+      "current_close": 5480.5,
+      "pole_gain_pct": 20.0,
+      "risk_pct": 2.06,
+      "target_measured": 6300.11,
+      "added_at": "2026-12-15 15:11:02"
     }
   ],
   "closed_trades": [
