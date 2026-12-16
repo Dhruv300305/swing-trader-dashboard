@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15 15:11:02 IST",
+  "generated_at": "2026-12-16 15:10:44 IST",
   "system": {
     "name": "Confirmed Breakout Runner",
     "version": "2.0 (136-Stock Momentum Compounder)",
@@ -8,14 +8,14 @@
   },
   "capital": {
     "initial_pool": 50000.0,
-    "total_equity": 51196.53,
+    "total_equity": 50707.83,
     "cash_balance": 528.94,
     "invested_capital": 48033.02,
-    "unrealized_pnl_rs": 2634.57,
+    "unrealized_pnl_rs": 2145.87,
     "realized_pnl_rs": -1438.04,
     "max_slots": 3,
     "slots_filled": 3,
-    "slot_size": 17065.51
+    "slot_size": 16902.61
   },
   "trade_stats": {
     "total_closed": 2,
@@ -36,13 +36,13 @@
       "flag_high": 259.28,
       "target_measured": 299.98,
       "peak_price": 302.85,
-      "current_price": 291.85,
+      "current_price": 286.5,
       "trail_sl_10ema": 254.08,
-      "hold_days": 15,
-      "unrealized_pnl_pct": 12.21,
-      "unrealized_pnl_rs": 2026.4,
+      "hold_days": 16,
+      "unrealized_pnl_pct": 10.15,
+      "unrealized_pnl_rs": 1684.0,
       "order_id": "DRY-BUY-WELSPUNLIV-1795197753",
-      "trail_sl_20ema": 278.3
+      "trail_sl_20ema": 279.02
     },
     "UNOMINDA": {
       "symbol": "UNOMINDA",
@@ -55,13 +55,13 @@
       "flag_high": 1409.7,
       "target_measured": 1588.51,
       "peak_price": 1475.7,
-      "current_price": 1453.2,
+      "current_price": 1445.0,
       "trail_sl_10ema": 1379.99,
-      "hold_days": 8,
-      "unrealized_pnl_pct": 2.74,
-      "unrealized_pnl_rs": 424.23,
+      "hold_days": 9,
+      "unrealized_pnl_pct": 2.15,
+      "unrealized_pnl_rs": 334.03,
       "order_id": "DRY-BUY-UNOMINDA-1796299529",
-      "trail_sl_20ema": 1388.85
+      "trail_sl_20ema": 1394.06
     },
     "DELHIVERY": {
       "symbol": "DELHIVERY",
@@ -74,13 +74,13 @@
       "flag_high": 468.6,
       "target_measured": 520.76,
       "peak_price": 481.0,
-      "current_price": 475.65,
+      "current_price": 474.0,
       "trail_sl_10ema": 463.73,
-      "hold_days": 1,
-      "unrealized_pnl_pct": 1.15,
-      "unrealized_pnl_rs": 183.94,
+      "hold_days": 2,
+      "unrealized_pnl_pct": 0.8,
+      "unrealized_pnl_rs": 127.84,
       "order_id": "DRY-BUY-DELHIVERY-1797241389",
-      "trail_sl_20ema": 458.28
+      "trail_sl_20ema": 459.89
     }
   },
   "watchlist": [
@@ -468,6 +468,34 @@
       "risk_pct": 2.06,
       "target_measured": 6300.11,
       "added_at": "2026-12-15 15:11:02"
+    },
+    {
+      "symbol": "LAURUSLABS",
+      "shakeout_date": "2026-12-16",
+      "bars_ago": 0,
+      "flag_high": 2837.2,
+      "flag_supp": 2712.0,
+      "shakeout_low": 2685.1,
+      "sl_price": 2671.67,
+      "current_close": 2703.4,
+      "pole_gain_pct": 21.4,
+      "risk_pct": 1.17,
+      "target_measured": 3155.37,
+      "added_at": "2026-12-16 15:10:44"
+    },
+    {
+      "symbol": "SIGNATURE",
+      "shakeout_date": "2026-12-16",
+      "bars_ago": 0,
+      "flag_high": 924.0,
+      "flag_supp": 846.15,
+      "shakeout_low": 827.95,
+      "sl_price": 823.81,
+      "current_close": 837.0,
+      "pole_gain_pct": 20.2,
+      "risk_pct": 1.58,
+      "target_measured": 1020.72,
+      "added_at": "2026-12-16 15:10:44"
     }
   ],
   "closed_trades": [
