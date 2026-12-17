@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16 15:10:44 IST",
+  "generated_at": "2026-12-17 15:11:00 IST",
   "system": {
     "name": "Confirmed Breakout Runner",
     "version": "2.0 (136-Stock Momentum Compounder)",
@@ -8,14 +8,14 @@
   },
   "capital": {
     "initial_pool": 50000.0,
-    "total_equity": 50707.83,
+    "total_equity": 50599.23,
     "cash_balance": 528.94,
     "invested_capital": 48033.02,
-    "unrealized_pnl_rs": 2145.87,
+    "unrealized_pnl_rs": 2037.27,
     "realized_pnl_rs": -1438.04,
     "max_slots": 3,
     "slots_filled": 3,
-    "slot_size": 16902.61
+    "slot_size": 16866.41
   },
   "trade_stats": {
     "total_closed": 2,
@@ -36,13 +36,13 @@
       "flag_high": 259.28,
       "target_measured": 299.98,
       "peak_price": 302.85,
-      "current_price": 286.5,
+      "current_price": 291.65,
       "trail_sl_10ema": 254.08,
-      "hold_days": 16,
-      "unrealized_pnl_pct": 10.15,
-      "unrealized_pnl_rs": 1684.0,
+      "hold_days": 17,
+      "unrealized_pnl_pct": 12.13,
+      "unrealized_pnl_rs": 2013.6,
       "order_id": "DRY-BUY-WELSPUNLIV-1795197753",
-      "trail_sl_20ema": 279.02
+      "trail_sl_20ema": 280.2
     },
     "UNOMINDA": {
       "symbol": "UNOMINDA",
@@ -55,13 +55,13 @@
       "flag_high": 1409.7,
       "target_measured": 1588.51,
       "peak_price": 1475.7,
-      "current_price": 1445.0,
+      "current_price": 1409.8,
       "trail_sl_10ema": 1379.99,
-      "hold_days": 9,
-      "unrealized_pnl_pct": 2.15,
-      "unrealized_pnl_rs": 334.03,
+      "hold_days": 10,
+      "unrealized_pnl_pct": -0.34,
+      "unrealized_pnl_rs": -53.17,
       "order_id": "DRY-BUY-UNOMINDA-1796299529",
-      "trail_sl_20ema": 1394.06
+      "trail_sl_20ema": 1395.23
     },
     "DELHIVERY": {
       "symbol": "DELHIVERY",
@@ -74,13 +74,13 @@
       "flag_high": 468.6,
       "target_measured": 520.76,
       "peak_price": 481.0,
-      "current_price": 474.0,
+      "current_price": 472.5,
       "trail_sl_10ema": 463.73,
-      "hold_days": 2,
-      "unrealized_pnl_pct": 0.8,
-      "unrealized_pnl_rs": 127.84,
+      "hold_days": 3,
+      "unrealized_pnl_pct": 0.48,
+      "unrealized_pnl_rs": 76.84,
       "order_id": "DRY-BUY-DELHIVERY-1797241389",
-      "trail_sl_20ema": 459.89
+      "trail_sl_20ema": 460.93
     }
   },
   "watchlist": [
@@ -496,6 +496,20 @@
       "risk_pct": 1.58,
       "target_measured": 1020.72,
       "added_at": "2026-12-16 15:10:44"
+    },
+    {
+      "symbol": "MCX",
+      "shakeout_date": "2026-12-17",
+      "bars_ago": 0,
+      "flag_high": 4160.0,
+      "flag_supp": 3960.0,
+      "shakeout_low": 3955.0,
+      "sl_price": 3935.22,
+      "current_close": 4048.2,
+      "pole_gain_pct": 20.2,
+      "risk_pct": 2.79,
+      "target_measured": 4617.4,
+      "added_at": "2026-12-17 15:11:00"
     }
   ],
   "closed_trades": [
