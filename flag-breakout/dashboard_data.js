@@ -1,5 +1,5 @@
 window.BREAKOUT_DASHBOARD_DATA = {
-  "generated_at": "2026-12-18 15:11:01 IST",
+  "generated_at": "2026-12-21 15:13:41 IST",
   "system": {
     "name": "Confirmed Breakout Runner",
     "version": "2.0 (136-Stock Momentum Compounder)",
@@ -8,42 +8,23 @@ window.BREAKOUT_DASHBOARD_DATA = {
   },
   "capital": {
     "initial_pool": 50000.0,
-    "total_equity": 50057.42,
-    "cash_balance": 102.86,
-    "invested_capital": 48003.32,
-    "unrealized_pnl_rs": 1951.24,
-    "realized_pnl_rs": -1893.81,
+    "total_equity": 49000.25,
+    "cash_balance": 17615.98,
+    "invested_capital": 31409.4,
+    "unrealized_pnl_rs": -25.13,
+    "realized_pnl_rs": -974.61,
     "max_slots": 3,
-    "slots_filled": 3,
-    "slot_size": 16685.81
+    "slots_filled": 2,
+    "slot_size": 16333.42
   },
   "trade_stats": {
-    "total_closed": 3,
-    "wins": 0,
+    "total_closed": 4,
+    "wins": 1,
     "losses": 3,
-    "win_rate": 0.0,
-    "realized_pnl_rs": -1893.81
+    "win_rate": 25.0,
+    "realized_pnl_rs": -974.61
   },
   "open_positions": {
-    "WELSPUNLIV": {
-      "symbol": "WELSPUNLIV",
-      "security_id": "11253",
-      "entry_price": 259.28,
-      "entry_date": "2026-11-20",
-      "qty": 64,
-      "invested": 16593.92,
-      "sl_price": 242.14,
-      "flag_high": 259.28,
-      "target_measured": 299.98,
-      "peak_price": 302.85,
-      "current_price": 290.75,
-      "trail_sl_10ema": 254.08,
-      "hold_days": 18,
-      "unrealized_pnl_pct": 11.79,
-      "unrealized_pnl_rs": 1956.0,
-      "order_id": "DRY-BUY-WELSPUNLIV-1795197753",
-      "trail_sl_20ema": 281.26
-    },
     "DELHIVERY": {
       "symbol": "DELHIVERY",
       "security_id": "9599",
@@ -55,13 +36,13 @@ window.BREAKOUT_DASHBOARD_DATA = {
       "flag_high": 468.6,
       "target_measured": 520.76,
       "peak_price": 481.0,
-      "current_price": 470.1,
+      "current_price": 464.3,
       "trail_sl_10ema": 463.73,
-      "hold_days": 4,
-      "unrealized_pnl_pct": -0.03,
-      "unrealized_pnl_rs": -4.76,
+      "hold_days": 5,
+      "unrealized_pnl_pct": -1.27,
+      "unrealized_pnl_rs": -201.96,
       "order_id": "DRY-BUY-DELHIVERY-1797241389",
-      "trail_sl_20ema": 462.05
+      "trail_sl_20ema": 462.49
     },
     "URBANCO": {
       "symbol": "URBANCO",
@@ -73,29 +54,30 @@ window.BREAKOUT_DASHBOARD_DATA = {
       "sl_price": 185.07,
       "flag_high": 201.0,
       "target_measured": 227.71,
-      "peak_price": 201.0,
-      "current_price": 206.17,
+      "peak_price": 208.9,
+      "current_price": 204.0,
       "trail_sl_10ema": 192.85,
-      "hold_days": 0,
-      "unrealized_pnl_pct": 0.0,
-      "unrealized_pnl_rs": 0.0,
-      "order_id": "DRY-BUY-URBANCO-1797586861"
+      "hold_days": 1,
+      "unrealized_pnl_pct": 1.14,
+      "unrealized_pnl_rs": 176.83,
+      "order_id": "DRY-BUY-URBANCO-1797586861",
+      "trail_sl_20ema": 188.16
     }
   },
   "watchlist": [
     {
-      "symbol": "PNB",
-      "shakeout_date": "2026-12-14",
-      "bars_ago": 0,
-      "flag_high": 154.95,
-      "flag_supp": 144.73,
-      "shakeout_low": 143.71,
-      "sl_price": 142.99,
-      "current_close": 144.11,
-      "pole_gain_pct": 25.9,
-      "risk_pct": 0.78,
-      "target_measured": 175.87,
-      "added_at": "2026-12-14 15:13:09",
+      "symbol": "DEEPAKFERT",
+      "shakeout_date": "2026-12-17",
+      "bars_ago": 1,
+      "flag_high": 1548.4,
+      "flag_supp": 1402.1,
+      "shakeout_low": 1372.9,
+      "sl_price": 1366.04,
+      "current_close": 1420.2,
+      "pole_gain_pct": 33.5,
+      "risk_pct": 2.95,
+      "target_measured": 1798.0,
+      "added_at": "2026-12-18 15:11:01",
       "bars_in_watch": 1
     },
     {
@@ -111,52 +93,7 @@ window.BREAKOUT_DASHBOARD_DATA = {
       "risk_pct": 4.43,
       "target_measured": 48.59,
       "added_at": "2026-12-11 15:10:49",
-      "bars_in_watch": 2
-    },
-    {
-      "symbol": "MOTILALOFS",
-      "shakeout_date": "2026-12-01",
-      "bars_ago": 1,
-      "flag_high": 1258.95,
-      "flag_supp": 1215.25,
-      "shakeout_low": 1210.7,
-      "sl_price": 1204.65,
-      "current_close": 1218.5,
-      "pole_gain_pct": 23.7,
-      "risk_pct": 1.65,
-      "target_measured": 1418.3,
-      "added_at": "2026-12-02 12:49:02",
-      "bars_in_watch": 4
-    },
-    {
-      "symbol": "M&M",
-      "shakeout_date": "2026-12-01",
-      "bars_ago": 1,
-      "flag_high": 3526.0,
-      "flag_supp": 3438.1,
-      "shakeout_low": 3351.3,
-      "sl_price": 3334.54,
-      "current_close": 3406.4,
-      "pole_gain_pct": 23.1,
-      "risk_pct": 2.56,
-      "target_measured": 3961.7,
-      "added_at": "2026-12-02 12:49:02",
-      "bars_in_watch": 4
-    },
-    {
-      "symbol": "POONAWALLA",
-      "shakeout_date": "2026-11-30",
-      "bars_ago": 2,
-      "flag_high": 532.3,
-      "flag_supp": 499.2,
-      "shakeout_low": 495.45,
-      "sl_price": 492.97,
-      "current_close": 509.65,
-      "pole_gain_pct": 22.2,
-      "risk_pct": 2.17,
-      "target_measured": 593.95,
-      "added_at": "2026-12-02 12:49:02",
-      "bars_in_watch": 4
+      "bars_in_watch": 3
     },
     {
       "symbol": "AEGISLOG",
@@ -171,82 +108,7 @@ window.BREAKOUT_DASHBOARD_DATA = {
       "risk_pct": 2.19,
       "target_measured": 1601.74,
       "added_at": "2026-12-14 15:13:09",
-      "bars_in_watch": 1
-    },
-    {
-      "symbol": "HDFCAMC",
-      "shakeout_date": "2026-12-01",
-      "bars_ago": 1,
-      "flag_high": 2758.7,
-      "flag_supp": 2611.0,
-      "shakeout_low": 2589.5,
-      "sl_price": 2576.55,
-      "current_close": 2590.2,
-      "pole_gain_pct": 22.0,
-      "risk_pct": 2.44,
-      "target_measured": 3082.85,
-      "added_at": "2026-12-02 12:49:02",
-      "bars_in_watch": 4
-    },
-    {
-      "symbol": "MEDANTA",
-      "shakeout_date": "2026-11-30",
-      "bars_ago": 1,
-      "flag_high": 1543.4,
-      "flag_supp": 1424.0,
-      "shakeout_low": 1409.4,
-      "sl_price": 1402.35,
-      "current_close": 1426.9,
-      "pole_gain_pct": 21.6,
-      "risk_pct": 2.4,
-      "target_measured": 1712.34,
-      "added_at": "2026-12-02 12:49:02",
-      "bars_in_watch": 4
-    },
-    {
-      "symbol": "MARUTI",
-      "shakeout_date": "2026-12-02",
-      "bars_ago": 0,
-      "flag_high": 14246.0,
-      "flag_supp": 13700.0,
-      "shakeout_low": 13340.0,
-      "sl_price": 13273.3,
-      "current_close": 13551.0,
-      "pole_gain_pct": 21.6,
-      "risk_pct": 2.05,
-      "target_measured": 15901.55,
-      "added_at": "2026-12-02 12:49:02",
-      "bars_in_watch": 4
-    },
-    {
-      "symbol": "LAURUSLABS",
-      "shakeout_date": "2026-12-16",
-      "bars_ago": 0,
-      "flag_high": 2837.2,
-      "flag_supp": 2712.0,
-      "shakeout_low": 2685.1,
-      "sl_price": 2671.67,
-      "current_close": 2703.4,
-      "pole_gain_pct": 21.4,
-      "risk_pct": 1.17,
-      "target_measured": 3155.37,
-      "added_at": "2026-12-16 15:10:44",
-      "bars_in_watch": 1
-    },
-    {
-      "symbol": "ACE",
-      "shakeout_date": "2026-12-04",
-      "bars_ago": 0,
-      "flag_high": 1368.0,
-      "flag_supp": 1319.0,
-      "shakeout_low": 1306.9,
-      "sl_price": 1300.37,
-      "current_close": 1320.7,
-      "pole_gain_pct": 21.2,
-      "risk_pct": 1.54,
-      "target_measured": 1518.93,
-      "added_at": "2026-12-04 23:57:51",
-      "bars_in_watch": 3
+      "bars_in_watch": 2
     },
     {
       "symbol": "HDFCBANK",
@@ -261,7 +123,7 @@ window.BREAKOUT_DASHBOARD_DATA = {
       "risk_pct": 2.36,
       "target_measured": 974.03,
       "added_at": "2026-12-04 23:57:51",
-      "bars_in_watch": 3
+      "bars_in_watch": 4
     },
     {
       "symbol": "ASAHIINDIA",
@@ -276,22 +138,7 @@ window.BREAKOUT_DASHBOARD_DATA = {
       "risk_pct": 1.34,
       "target_measured": 1345.69,
       "added_at": "2026-12-04 23:57:51",
-      "bars_in_watch": 3
-    },
-    {
-      "symbol": "BLUESTARCO",
-      "shakeout_date": "2026-12-07",
-      "bars_ago": 0,
-      "flag_high": 1814.0,
-      "flag_supp": 1729.3,
-      "shakeout_low": 1726.4,
-      "sl_price": 1717.77,
-      "current_close": 1759.2,
-      "pole_gain_pct": 20.9,
-      "risk_pct": 2.36,
-      "target_measured": 2021.87,
-      "added_at": "2026-12-07 16:52:23",
-      "bars_in_watch": 3
+      "bars_in_watch": 4
     },
     {
       "symbol": "ANGELONE",
@@ -306,7 +153,7 @@ window.BREAKOUT_DASHBOARD_DATA = {
       "risk_pct": 2.89,
       "target_measured": 439.49,
       "added_at": "2026-12-07 16:52:23",
-      "bars_in_watch": 3
+      "bars_in_watch": 4
     },
     {
       "symbol": "MAXHEALTH",
@@ -321,22 +168,7 @@ window.BREAKOUT_DASHBOARD_DATA = {
       "risk_pct": 2.78,
       "target_measured": 1229.31,
       "added_at": "2026-12-03 17:35:29",
-      "bars_in_watch": 3
-    },
-    {
-      "symbol": "LEMONTREE",
-      "shakeout_date": "2026-12-08",
-      "bars_ago": 1,
-      "flag_high": 129.99,
-      "flag_supp": 122.94,
-      "shakeout_low": 122.21,
-      "sl_price": 121.6,
-      "current_close": 123.02,
-      "pole_gain_pct": 20.4,
-      "risk_pct": 1.48,
-      "target_measured": 143.8,
-      "added_at": "2026-12-09 15:10:55",
-      "bars_in_watch": 3
+      "bars_in_watch": 4
     },
     {
       "symbol": "EIHOTEL",
@@ -351,22 +183,7 @@ window.BREAKOUT_DASHBOARD_DATA = {
       "risk_pct": 2.54,
       "target_measured": 401.91,
       "added_at": "2026-12-09 15:10:55",
-      "bars_in_watch": 3
-    },
-    {
-      "symbol": "SIGNATURE",
-      "shakeout_date": "2026-12-16",
-      "bars_ago": 0,
-      "flag_high": 924.0,
-      "flag_supp": 846.15,
-      "shakeout_low": 827.95,
-      "sl_price": 823.81,
-      "current_close": 837.0,
-      "pole_gain_pct": 20.2,
-      "risk_pct": 1.58,
-      "target_measured": 1020.72,
-      "added_at": "2026-12-16 15:10:44",
-      "bars_in_watch": 1
+      "bars_in_watch": 4
     },
     {
       "symbol": "MCX",
@@ -381,7 +198,7 @@ window.BREAKOUT_DASHBOARD_DATA = {
       "risk_pct": 2.79,
       "target_measured": 4617.4,
       "added_at": "2026-12-17 15:11:00",
-      "bars_in_watch": 1
+      "bars_in_watch": 2
     },
     {
       "symbol": "HAL",
@@ -395,21 +212,22 @@ window.BREAKOUT_DASHBOARD_DATA = {
       "pole_gain_pct": 20.1,
       "risk_pct": 3.81,
       "target_measured": 6186.84,
-      "added_at": "2026-12-18 15:11:01"
+      "added_at": "2026-12-18 15:11:01",
+      "bars_in_watch": 1
     },
     {
-      "symbol": "DEEPAKFERT",
+      "symbol": "LAURUSLABS",
       "shakeout_date": "2026-12-17",
-      "bars_ago": 1,
-      "flag_high": 1548.4,
-      "flag_supp": 1402.1,
-      "shakeout_low": 1372.9,
-      "sl_price": 1366.04,
-      "current_close": 1420.2,
-      "pole_gain_pct": 33.5,
-      "risk_pct": 2.95,
-      "target_measured": 1798.0,
-      "added_at": "2026-12-18 15:11:01"
+      "bars_ago": 2,
+      "flag_high": 2846.0,
+      "flag_supp": 2712.0,
+      "shakeout_low": 2663.3,
+      "sl_price": 2649.98,
+      "current_close": 2675.9,
+      "pole_gain_pct": 21.4,
+      "risk_pct": 3.46,
+      "target_measured": 3164.18,
+      "added_at": "2026-12-21 15:13:41"
     }
   ],
   "closed_trades": [
@@ -455,6 +273,21 @@ window.BREAKOUT_DASHBOARD_DATA = {
       "gross_pct": -2.59,
       "net_pct": -2.94,
       "pnl_rs": -455.77,
+      "exit_reason": "20_EMA_TRAIL",
+      "mode": "DRY_RUN"
+    },
+    {
+      "symbol": "WELSPUNLIV",
+      "entry_date": "2026-11-20",
+      "exit_date": "2026-12-21",
+      "hold_days": 19,
+      "entry_price": 259.28,
+      "exit_price": 274.55,
+      "qty": 64,
+      "invested": 16593.92,
+      "gross_pct": 5.89,
+      "net_pct": 5.54,
+      "pnl_rs": 919.2,
       "exit_reason": "20_EMA_TRAIL",
       "mode": "DRY_RUN"
     }
