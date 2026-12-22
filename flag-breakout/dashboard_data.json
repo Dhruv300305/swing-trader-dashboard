@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21 15:13:41 IST",
+  "generated_at": "2026-12-22 15:11:09 IST",
   "system": {
     "name": "Confirmed Breakout Runner",
     "version": "2.0 (136-Stock Momentum Compounder)",
@@ -8,42 +8,23 @@
   },
   "capital": {
     "initial_pool": 50000.0,
-    "total_equity": 49000.25,
-    "cash_balance": 17615.98,
-    "invested_capital": 31409.4,
-    "unrealized_pnl_rs": -25.13,
-    "realized_pnl_rs": -974.61,
+    "total_equity": 48408.26,
+    "cash_balance": 18937.92,
+    "invested_capital": 29707.0,
+    "unrealized_pnl_rs": -236.66,
+    "realized_pnl_rs": -1355.07,
     "max_slots": 3,
     "slots_filled": 2,
-    "slot_size": 16333.42
+    "slot_size": 16136.09
   },
   "trade_stats": {
-    "total_closed": 4,
+    "total_closed": 5,
     "wins": 1,
-    "losses": 3,
-    "win_rate": 25.0,
-    "realized_pnl_rs": -974.61
+    "losses": 4,
+    "win_rate": 20.0,
+    "realized_pnl_rs": -1355.07
   },
   "open_positions": {
-    "DELHIVERY": {
-      "symbol": "DELHIVERY",
-      "security_id": "9599",
-      "entry_price": 468.6,
-      "entry_date": "2026-12-14",
-      "qty": 34,
-      "invested": 15932.4,
-      "sl_price": 449.74,
-      "flag_high": 468.6,
-      "target_measured": 520.76,
-      "peak_price": 481.0,
-      "current_price": 464.3,
-      "trail_sl_10ema": 463.73,
-      "hold_days": 5,
-      "unrealized_pnl_pct": -1.27,
-      "unrealized_pnl_rs": -201.96,
-      "order_id": "DRY-BUY-DELHIVERY-1797241389",
-      "trail_sl_20ema": 462.49
-    },
     "URBANCO": {
       "symbol": "URBANCO",
       "security_id": "759084",
@@ -55,31 +36,34 @@
       "flag_high": 201.0,
       "target_measured": 227.71,
       "peak_price": 208.9,
-      "current_price": 204.0,
+      "current_price": 198.63,
       "trail_sl_10ema": 192.85,
-      "hold_days": 1,
-      "unrealized_pnl_pct": 1.14,
-      "unrealized_pnl_rs": 176.83,
+      "hold_days": 2,
+      "unrealized_pnl_pct": -1.53,
+      "unrealized_pnl_rs": -236.66,
       "order_id": "DRY-BUY-URBANCO-1797586861",
-      "trail_sl_20ema": 188.16
+      "trail_sl_20ema": 189.16
+    },
+    "LAURUSLABS": {
+      "symbol": "LAURUSLABS",
+      "security_id": "19234",
+      "entry_price": 2846.0,
+      "entry_date": "2026-12-22",
+      "qty": 5,
+      "invested": 14230.0,
+      "sl_price": 2649.98,
+      "flag_high": 2846.0,
+      "target_measured": 3164.18,
+      "peak_price": 2846.0,
+      "current_price": 2850.8,
+      "trail_sl_10ema": 2730.1,
+      "hold_days": 0,
+      "unrealized_pnl_pct": 0.0,
+      "unrealized_pnl_rs": 0.0,
+      "order_id": "DRY-BUY-LAURUSLABS-1797932469"
     }
   },
   "watchlist": [
-    {
-      "symbol": "DEEPAKFERT",
-      "shakeout_date": "2026-12-17",
-      "bars_ago": 1,
-      "flag_high": 1548.4,
-      "flag_supp": 1402.1,
-      "shakeout_low": 1372.9,
-      "sl_price": 1366.04,
-      "current_close": 1420.2,
-      "pole_gain_pct": 33.5,
-      "risk_pct": 2.95,
-      "target_measured": 1798.0,
-      "added_at": "2026-12-18 15:11:01",
-      "bars_in_watch": 1
-    },
     {
       "symbol": "MSUMI",
       "shakeout_date": "2026-12-11",
@@ -93,7 +77,7 @@
       "risk_pct": 4.43,
       "target_measured": 48.59,
       "added_at": "2026-12-11 15:10:49",
-      "bars_in_watch": 3
+      "bars_in_watch": 4
     },
     {
       "symbol": "AEGISLOG",
@@ -108,97 +92,7 @@
       "risk_pct": 2.19,
       "target_measured": 1601.74,
       "added_at": "2026-12-14 15:13:09",
-      "bars_in_watch": 2
-    },
-    {
-      "symbol": "HDFCBANK",
-      "shakeout_date": "2026-12-04",
-      "bars_ago": 0,
-      "flag_high": 875.0,
-      "flag_supp": 850.1,
-      "shakeout_low": 846.0,
-      "sl_price": 841.77,
-      "current_close": 862.1,
-      "pole_gain_pct": 21.2,
-      "risk_pct": 2.36,
-      "target_measured": 974.03,
-      "added_at": "2026-12-04 23:57:51",
-      "bars_in_watch": 4
-    },
-    {
-      "symbol": "ASAHIINDIA",
-      "shakeout_date": "2026-12-04",
-      "bars_ago": 0,
-      "flag_high": 1208.9,
-      "flag_supp": 1164.1,
-      "shakeout_low": 1155.0,
-      "sl_price": 1149.22,
-      "current_close": 1164.8,
-      "pole_gain_pct": 21.1,
-      "risk_pct": 1.34,
-      "target_measured": 1345.69,
-      "added_at": "2026-12-04 23:57:51",
-      "bars_in_watch": 4
-    },
-    {
-      "symbol": "ANGELONE",
-      "shakeout_date": "2026-12-07",
-      "bars_ago": 0,
-      "flag_high": 395.0,
-      "flag_supp": 377.05,
-      "shakeout_low": 375.25,
-      "sl_price": 373.37,
-      "current_close": 384.5,
-      "pole_gain_pct": 20.8,
-      "risk_pct": 2.89,
-      "target_measured": 439.49,
-      "added_at": "2026-12-07 16:52:23",
-      "bars_in_watch": 4
-    },
-    {
-      "symbol": "MAXHEALTH",
-      "shakeout_date": "2026-12-02",
-      "bars_ago": 1,
-      "flag_high": 1107.7,
-      "flag_supp": 1055.0,
-      "shakeout_low": 1024.0,
-      "sl_price": 1018.88,
-      "current_close": 1110.0,
-      "pole_gain_pct": 20.4,
-      "risk_pct": 2.78,
-      "target_measured": 1229.31,
-      "added_at": "2026-12-03 17:35:29",
-      "bars_in_watch": 4
-    },
-    {
-      "symbol": "EIHOTEL",
-      "shakeout_date": "2026-12-09",
-      "bars_ago": 0,
-      "flag_high": 362.0,
-      "flag_supp": 350.0,
-      "shakeout_low": 342.35,
-      "sl_price": 340.64,
-      "current_close": 349.5,
-      "pole_gain_pct": 20.2,
-      "risk_pct": 2.54,
-      "target_measured": 401.91,
-      "added_at": "2026-12-09 15:10:55",
-      "bars_in_watch": 4
-    },
-    {
-      "symbol": "MCX",
-      "shakeout_date": "2026-12-17",
-      "bars_ago": 0,
-      "flag_high": 4160.0,
-      "flag_supp": 3960.0,
-      "shakeout_low": 3955.0,
-      "sl_price": 3935.22,
-      "current_close": 4048.2,
-      "pole_gain_pct": 20.2,
-      "risk_pct": 2.79,
-      "target_measured": 4617.4,
-      "added_at": "2026-12-17 15:11:00",
-      "bars_in_watch": 2
+      "bars_in_watch": 3
     },
     {
       "symbol": "HAL",
@@ -213,21 +107,49 @@
       "risk_pct": 3.81,
       "target_measured": 6186.84,
       "added_at": "2026-12-18 15:11:01",
-      "bars_in_watch": 1
+      "bars_in_watch": 2
     },
     {
-      "symbol": "LAURUSLABS",
-      "shakeout_date": "2026-12-17",
-      "bars_ago": 2,
-      "flag_high": 2846.0,
-      "flag_supp": 2712.0,
-      "shakeout_low": 2663.3,
-      "sl_price": 2649.98,
-      "current_close": 2675.9,
-      "pole_gain_pct": 21.4,
-      "risk_pct": 3.46,
-      "target_measured": 3164.18,
-      "added_at": "2026-12-21 15:13:41"
+      "symbol": "ENRIN",
+      "shakeout_date": "2026-12-22",
+      "bars_ago": 0,
+      "flag_high": 3513.2,
+      "flag_supp": 3336.0,
+      "shakeout_low": 3321.2,
+      "sl_price": 3304.59,
+      "current_close": 3342.1,
+      "pole_gain_pct": 20.2,
+      "risk_pct": 1.12,
+      "target_measured": 3892.47,
+      "added_at": "2026-12-22 15:11:09"
+    },
+    {
+      "symbol": "NAVINFLUOR",
+      "shakeout_date": "2026-12-22",
+      "bars_ago": 0,
+      "flag_high": 12090.0,
+      "flag_supp": 11554.0,
+      "shakeout_low": 11460.0,
+      "sl_price": 11402.7,
+      "current_close": 11621.0,
+      "pole_gain_pct": 20.9,
+      "risk_pct": 1.88,
+      "target_measured": 13420.55,
+      "added_at": "2026-12-22 15:11:09"
+    },
+    {
+      "symbol": "ASAHIINDIA",
+      "shakeout_date": "2026-12-21",
+      "bars_ago": 1,
+      "flag_high": 1249.8,
+      "flag_supp": 1155.0,
+      "shakeout_low": 1150.3,
+      "sl_price": 1144.55,
+      "current_close": 1170.1,
+      "pole_gain_pct": 21.1,
+      "risk_pct": 3.29,
+      "target_measured": 1386.59,
+      "added_at": "2026-12-22 15:11:09"
     }
   ],
   "closed_trades": [
@@ -288,6 +210,21 @@
       "gross_pct": 5.89,
       "net_pct": 5.54,
       "pnl_rs": 919.2,
+      "exit_reason": "20_EMA_TRAIL",
+      "mode": "DRY_RUN"
+    },
+    {
+      "symbol": "DELHIVERY",
+      "entry_date": "2026-12-14",
+      "exit_date": "2026-12-22",
+      "hold_days": 6,
+      "entry_price": 468.6,
+      "exit_price": 459.05,
+      "qty": 34,
+      "invested": 15932.4,
+      "gross_pct": -2.04,
+      "net_pct": -2.39,
+      "pnl_rs": -380.46,
       "exit_reason": "20_EMA_TRAIL",
       "mode": "DRY_RUN"
     }
