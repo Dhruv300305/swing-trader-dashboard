@@ -1,5 +1,5 @@
 window.BREAKOUT_DASHBOARD_DATA = {
-  "generated_at": "2026-12-25 15:10:55 IST",
+  "generated_at": "2026-12-28 15:11:52 IST",
   "system": {
     "name": "Confirmed Breakout Runner",
     "version": "2.0 (136-Stock Momentum Compounder)",
@@ -8,14 +8,14 @@ window.BREAKOUT_DASHBOARD_DATA = {
   },
   "capital": {
     "initial_pool": 50000.0,
-    "total_equity": 48865.53,
+    "total_equity": 48477.23,
     "cash_balance": 18937.92,
     "invested_capital": 29707.0,
-    "unrealized_pnl_rs": 220.61,
+    "unrealized_pnl_rs": -167.69,
     "realized_pnl_rs": -1355.07,
     "max_slots": 3,
     "slots_filled": 2,
-    "slot_size": 16288.51
+    "slot_size": 16159.08
   },
   "trade_stats": {
     "total_closed": 5,
@@ -36,13 +36,13 @@ window.BREAKOUT_DASHBOARD_DATA = {
       "flag_high": 201.0,
       "target_measured": 227.71,
       "peak_price": 208.9,
-      "current_price": 200.67,
+      "current_price": 201.77,
       "trail_sl_10ema": 192.85,
-      "hold_days": 5,
-      "unrealized_pnl_pct": -0.51,
-      "unrealized_pnl_rs": -79.58,
+      "hold_days": 6,
+      "unrealized_pnl_pct": 0.03,
+      "unrealized_pnl_rs": 5.12,
       "order_id": "DRY-BUY-URBANCO-1797586861",
-      "trail_sl_20ema": 191.77
+      "trail_sl_20ema": 192.73
     },
     "LAURUSLABS": {
       "symbol": "LAURUSLABS",
@@ -55,13 +55,13 @@ window.BREAKOUT_DASHBOARD_DATA = {
       "flag_high": 2846.0,
       "target_measured": 3164.18,
       "peak_price": 2931.3,
-      "current_price": 2916.0,
+      "current_price": 2821.4,
       "trail_sl_10ema": 2730.1,
-      "hold_days": 3,
-      "unrealized_pnl_pct": 2.11,
-      "unrealized_pnl_rs": 300.19,
+      "hold_days": 4,
+      "unrealized_pnl_pct": -1.21,
+      "unrealized_pnl_rs": -172.81,
       "order_id": "DRY-BUY-LAURUSLABS-1797932469",
-      "trail_sl_20ema": 2697.73
+      "trail_sl_20ema": 2709.51
     }
   },
   "watchlist": [
@@ -78,7 +78,7 @@ window.BREAKOUT_DASHBOARD_DATA = {
       "risk_pct": 1.46,
       "target_measured": 436.0,
       "added_at": "2026-12-24 15:11:09",
-      "bars_in_watch": 1
+      "bars_in_watch": 2
     },
     {
       "symbol": "NAVINFLUOR",
@@ -93,36 +93,49 @@ window.BREAKOUT_DASHBOARD_DATA = {
       "risk_pct": 1.88,
       "target_measured": 13420.55,
       "added_at": "2026-12-22 15:11:09",
-      "bars_in_watch": 3
+      "bars_in_watch": 4
     },
     {
-      "symbol": "ENRIN",
-      "shakeout_date": "2026-12-22",
+      "symbol": "PPLPHARMA",
+      "shakeout_date": "2026-12-28",
       "bars_ago": 0,
-      "flag_high": 3513.2,
-      "flag_supp": 3336.0,
-      "shakeout_low": 3321.2,
-      "sl_price": 3304.59,
-      "current_close": 3342.1,
+      "flag_high": 276.16,
+      "flag_supp": 266.03,
+      "shakeout_low": 265.1,
+      "sl_price": 263.77,
+      "current_close": 270.01,
       "pole_gain_pct": 20.2,
-      "risk_pct": 1.12,
-      "target_measured": 3892.47,
-      "added_at": "2026-12-22 15:11:09",
-      "bars_in_watch": 3
+      "risk_pct": 2.31,
+      "target_measured": 306.32,
+      "added_at": "2026-12-28 15:11:52"
     },
     {
       "symbol": "ANGELONE",
-      "shakeout_date": "2026-12-22",
+      "shakeout_date": "2026-12-23",
       "bars_ago": 2,
       "flag_high": 410.85,
       "flag_supp": 378.45,
-      "shakeout_low": 376.35,
-      "sl_price": 374.47,
-      "current_close": 375.65,
+      "shakeout_low": 377.0,
+      "sl_price": 375.12,
+      "current_close": 378.65,
       "pole_gain_pct": 21.0,
-      "risk_pct": 1.01,
+      "risk_pct": 1.03,
       "target_measured": 456.12,
-      "added_at": "2026-12-25 15:10:55"
+      "added_at": "2026-12-28 15:11:52"
+    },
+    {
+      "symbol": "ENRIN",
+      "shakeout_date": "2026-12-23",
+      "bars_ago": 2,
+      "flag_high": 3513.2,
+      "flag_supp": 3378.0,
+      "shakeout_low": 3325.1,
+      "sl_price": 3308.47,
+      "current_close": 3326.2,
+      "pole_gain_pct": 20.2,
+      "risk_pct": 2.15,
+      "target_measured": 3892.47,
+      "added_at": "2026-12-28 15:11:52"
     }
   ],
   "closed_trades": [
