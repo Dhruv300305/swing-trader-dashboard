@@ -1,11 +1,11 @@
 window.W4_DASHBOARD_DATA = {
-  "generated_at": "2026-12-28 15:10:49 IST",
+  "generated_at": "2026-12-29 15:10:48 IST",
   "system": {
     "name": "W4 Hybrid Champion",
     "version": "1.0 (1W 20W SMA Reclaim + Daily C2f Pullback)",
     "status": "CLOUD ACTIVE",
     "execution_mode": "DRY_RUN",
-    "universe_size": 170
+    "universe_size": 169
   },
   "capital": {
     "initial_pool": 50000.0,
@@ -22,7 +22,7 @@ window.W4_DASHBOARD_DATA = {
     "max_slot_pct": 25.0
   },
   "regime": {
-    "nifty_close": 25339.5,
+    "nifty_close": 25173.25,
     "nifty_gt_200": true,
     "bear_defense_active": false,
     "e1_weekly_evaluated": false,
@@ -58,27 +58,66 @@ window.W4_DASHBOARD_DATA = {
     "skipped_unaffordable": 0
   },
   "open_positions": {},
-  "pending_entries": [],
+  "pending_entries": [
+    {
+      "sym": "CYIENT",
+      "sleeve": "E2_C2f_Pullback",
+      "priority": 1,
+      "sort_key": [
+        9.260353258031373,
+        -0.05677652553531831,
+        "CYIENT"
+      ],
+      "atr_val": 59.17177073638155,
+      "signal_date": "2026-12-29",
+      "meta": {
+        "rsi2": 9.26,
+        "ret2d_pct": -5.68,
+        "rs60_pct": 33.11,
+        "close": 1390.5,
+        "atr14_wilder": 59.17
+      }
+    },
+    {
+      "sym": "PVRINOX",
+      "sleeve": "E2_C2f_Pullback",
+      "priority": 1,
+      "sort_key": [
+        9.640194278883143,
+        -0.023491592837243558,
+        "PVRINOX"
+      ],
+      "atr_val": 56.3116720631688,
+      "signal_date": "2026-12-29",
+      "meta": {
+        "rsi2": 9.64,
+        "ret2d_pct": -2.35,
+        "rs60_pct": 32.73,
+        "close": 1579.5999755859375,
+        "atr14_wilder": 56.31
+      }
+    }
+  ],
   "top15_rs60": [
     "FORCEMOT",
     "ATHERENERG",
-    "IGIL",
-    "THELEELA",
     "LTTS",
-    "NAVINFLUOR",
+    "THELEELA",
     "LAURUSLABS",
-    "GLENMARK",
     "SAILIFE",
-    "ACUTAAS",
     "ANGELONE",
-    "BSE",
+    "NAVINFLUOR",
+    "IGIL",
     "DIVISLAB",
-    "COHANCE",
-    "GROWW"
+    "ACUTAAS",
+    "GLENMARK",
+    "GROWW",
+    "CYIENT",
+    "PVRINOX"
   ],
   "closed_trades": [],
-  "last_bar_date": "2026-12-28",
-  "last_run": "2026-12-28 15:10:49 IST",
+  "last_bar_date": "2026-12-29",
+  "last_run": "2026-12-29 15:10:48 IST",
   "data_warnings": [],
   "benchmarks_6y": {
     "universe": "BROAD_UNION (175 Stocks)",
