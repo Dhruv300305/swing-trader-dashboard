@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29 15:10:48 IST",
+  "generated_at": "2026-12-30 15:10:44 IST",
   "system": {
     "name": "W4 Hybrid Champion",
     "version": "1.0 (1W 20W SMA Reclaim + Daily C2f Pullback)",
@@ -9,20 +9,20 @@
   },
   "capital": {
     "initial_pool": 50000.0,
-    "total_equity": 50000.0,
-    "cash_balance": 50000.0,
-    "invested_capital": 0.0,
-    "unrealized_pnl_rs": 0.0,
+    "total_equity": 50373.26,
+    "cash_balance": 32175.86,
+    "invested_capital": 17793.0,
+    "unrealized_pnl_rs": 373.27,
     "realized_pnl_rs": 0,
     "max_slots": 5,
-    "slots_filled": 0,
+    "slots_filled": 2,
     "e1_slots_filled": 0,
-    "e2_slots_filled": 0,
+    "e2_slots_filled": 2,
     "risk_pct": 1.5,
     "max_slot_pct": 25.0
   },
   "regime": {
-    "nifty_close": 25173.25,
+    "nifty_close": 25043.65,
     "nifty_gt_200": true,
     "bear_defense_active": false,
     "e1_weekly_evaluated": false,
@@ -39,7 +39,7 @@
       "realized_pnl_rs": 0
     },
     "E2_C2f_Pullback": {
-      "open_count": 0,
+      "open_count": 2,
       "max_slots": 3,
       "closed_count": 0,
       "wins": 0,
@@ -57,67 +57,108 @@
     "promotion_target_trades": 25,
     "skipped_unaffordable": 0
   },
-  "open_positions": {},
+  "open_positions": {
+    "CYIENT": {
+      "sym": "CYIENT",
+      "sleeve": "E2_C2f_Pullback",
+      "entry_dt": "2026-12-30",
+      "entry_px": 1388.0,
+      "current_price": 1421.2,
+      "qty": 6,
+      "buy_notional": 8328.0,
+      "buy_outflow": 8342.574,
+      "eq_at_entry": 50000.0,
+      "stop": 1269.656458527237,
+      "target": null,
+      "r_dist": 118.34354147276304,
+      "be_active": false,
+      "held": 0,
+      "exit_next_open": false,
+      "exit_next_reason": "",
+      "unrealized_pnl_rs": 184.63,
+      "unrealized_pnl_pct": 2.21
+    },
+    "PVRINOX": {
+      "sym": "PVRINOX",
+      "sleeve": "E2_C2f_Pullback",
+      "entry_dt": "2026-12-30",
+      "entry_px": 1577.5,
+      "current_price": 1611.7,
+      "qty": 6,
+      "buy_notional": 9465.0,
+      "buy_outflow": 9481.56375,
+      "eq_at_entry": 50000.0,
+      "stop": 1464.8766558736625,
+      "target": null,
+      "r_dist": 112.62334412633754,
+      "be_active": false,
+      "held": 0,
+      "exit_next_open": false,
+      "exit_next_reason": "",
+      "unrealized_pnl_rs": 188.64,
+      "unrealized_pnl_pct": 1.99
+    }
+  },
   "pending_entries": [
     {
-      "sym": "CYIENT",
+      "sym": "ATHERENERG",
       "sleeve": "E2_C2f_Pullback",
       "priority": 1,
       "sort_key": [
-        9.260353258031373,
-        -0.05677652553531831,
-        "CYIENT"
+        2.16390992702172,
+        -0.017870415581597188,
+        "ATHERENERG"
       ],
-      "atr_val": 59.17177073638155,
-      "signal_date": "2026-12-29",
+      "atr_val": 71.39947890414463,
+      "signal_date": "2026-12-30",
       "meta": {
-        "rsi2": 9.26,
-        "ret2d_pct": -5.68,
-        "rs60_pct": 33.11,
-        "close": 1390.5,
-        "atr14_wilder": 59.17
+        "rsi2": 2.16,
+        "ret2d_pct": -1.79,
+        "rs60_pct": 48.87,
+        "close": 2121.39990234375,
+        "atr14_wilder": 71.4
       }
     },
     {
-      "sym": "PVRINOX",
+      "sym": "IGIL",
       "sleeve": "E2_C2f_Pullback",
       "priority": 1,
       "sort_key": [
-        9.640194278883143,
-        -0.023491592837243558,
-        "PVRINOX"
+        2.986482515919718,
+        -0.03006867402439839,
+        "IGIL"
       ],
-      "atr_val": 56.3116720631688,
-      "signal_date": "2026-12-29",
+      "atr_val": 18.966912975357058,
+      "signal_date": "2026-12-30",
       "meta": {
-        "rsi2": 9.64,
-        "ret2d_pct": -2.35,
-        "rs60_pct": 32.73,
-        "close": 1579.5999755859375,
-        "atr14_wilder": 56.31
+        "rsi2": 2.99,
+        "ret2d_pct": -3.01,
+        "rs60_pct": 40.91,
+        "close": 445.1499938964844,
+        "atr14_wilder": 18.97
       }
     }
   ],
   "top15_rs60": [
     "FORCEMOT",
     "ATHERENERG",
-    "LTTS",
-    "THELEELA",
-    "LAURUSLABS",
     "SAILIFE",
-    "ANGELONE",
+    "GLENMARK",
+    "DIVISLAB",
     "NAVINFLUOR",
     "IGIL",
-    "DIVISLAB",
-    "ACUTAAS",
-    "GLENMARK",
+    "LTTS",
+    "ANGELONE",
+    "CRAFTSMAN",
+    "LAURUSLABS",
+    "MOTILALOFS",
     "GROWW",
-    "CYIENT",
-    "PVRINOX"
+    "HONASA",
+    "THELEELA"
   ],
   "closed_trades": [],
-  "last_bar_date": "2026-12-29",
-  "last_run": "2026-12-29 15:10:48 IST",
+  "last_bar_date": "2026-12-30",
+  "last_run": "2026-12-30 15:10:43 IST",
   "data_warnings": [],
   "benchmarks_6y": {
     "universe": "BROAD_UNION (175 Stocks)",
