@@ -1,5 +1,5 @@
 window.W4_DASHBOARD_DATA = {
-  "generated_at": "2026-12-30 15:10:44 IST",
+  "generated_at": "2026-12-31 15:10:43 IST",
   "system": {
     "name": "W4 Hybrid Champion",
     "version": "1.0 (1W 20W SMA Reclaim + Daily C2f Pullback)",
@@ -9,20 +9,20 @@ window.W4_DASHBOARD_DATA = {
   },
   "capital": {
     "initial_pool": 50000.0,
-    "total_equity": 50373.26,
-    "cash_balance": 32175.86,
-    "invested_capital": 17793.0,
-    "unrealized_pnl_rs": 373.27,
+    "total_equity": 50236.41,
+    "cash_balance": 21557.31,
+    "invested_capital": 28393.0,
+    "unrealized_pnl_rs": 236.42,
     "realized_pnl_rs": 0,
     "max_slots": 5,
-    "slots_filled": 2,
+    "slots_filled": 3,
     "e1_slots_filled": 0,
-    "e2_slots_filled": 2,
+    "e2_slots_filled": 3,
     "risk_pct": 1.5,
     "max_slot_pct": 25.0
   },
   "regime": {
-    "nifty_close": 25043.65,
+    "nifty_close": 25220.25,
     "nifty_gt_200": true,
     "bear_defense_active": false,
     "e1_weekly_evaluated": false,
@@ -39,7 +39,7 @@ window.W4_DASHBOARD_DATA = {
       "realized_pnl_rs": 0
     },
     "E2_C2f_Pullback": {
-      "open_count": 2,
+      "open_count": 3,
       "max_slots": 3,
       "closed_count": 0,
       "wins": 0,
@@ -63,7 +63,7 @@ window.W4_DASHBOARD_DATA = {
       "sleeve": "E2_C2f_Pullback",
       "entry_dt": "2026-12-30",
       "entry_px": 1388.0,
-      "current_price": 1421.2,
+      "current_price": 1436.6,
       "qty": 6,
       "buy_notional": 8328.0,
       "buy_outflow": 8342.574,
@@ -72,18 +72,18 @@ window.W4_DASHBOARD_DATA = {
       "target": null,
       "r_dist": 118.34354147276304,
       "be_active": false,
-      "held": 0,
+      "held": 1,
       "exit_next_open": false,
       "exit_next_reason": "",
-      "unrealized_pnl_rs": 184.63,
-      "unrealized_pnl_pct": 2.21
+      "unrealized_pnl_rs": 277.03,
+      "unrealized_pnl_pct": 3.32
     },
     "PVRINOX": {
       "sym": "PVRINOX",
       "sleeve": "E2_C2f_Pullback",
       "entry_dt": "2026-12-30",
       "entry_px": 1577.5,
-      "current_price": 1611.7,
+      "current_price": 1606.5,
       "qty": 6,
       "buy_notional": 9465.0,
       "buy_outflow": 9481.56375,
@@ -92,11 +92,31 @@ window.W4_DASHBOARD_DATA = {
       "target": null,
       "r_dist": 112.62334412633754,
       "be_active": false,
+      "held": 1,
+      "exit_next_open": false,
+      "exit_next_reason": "",
+      "unrealized_pnl_rs": 157.44,
+      "unrealized_pnl_pct": 1.66
+    },
+    "ATHERENERG": {
+      "sym": "ATHERENERG",
+      "sleeve": "E2_C2f_Pullback",
+      "entry_dt": "2026-12-31",
+      "entry_px": 2120.0,
+      "current_price": 2084.1001,
+      "qty": 5,
+      "buy_notional": 10600.0,
+      "buy_outflow": 10618.55,
+      "eq_at_entry": 50415.86225,
+      "stop": 1977.2010421917107,
+      "target": null,
+      "r_dist": 142.7989578082893,
+      "be_active": false,
       "held": 0,
       "exit_next_open": false,
       "exit_next_reason": "",
-      "unrealized_pnl_rs": 188.64,
-      "unrealized_pnl_pct": 1.99
+      "unrealized_pnl_rs": -198.05,
+      "unrealized_pnl_pct": -1.87
     }
   },
   "pending_entries": [
@@ -105,60 +125,60 @@ window.W4_DASHBOARD_DATA = {
       "sleeve": "E2_C2f_Pullback",
       "priority": 1,
       "sort_key": [
-        2.16390992702172,
-        -0.017870415581597188,
+        0.9428442685559588,
+        -0.03513884367766207,
         "ATHERENERG"
       ],
-      "atr_val": 71.39947890414463,
-      "signal_date": "2026-12-30",
+      "atr_val": 74.36379486411643,
+      "signal_date": "2026-12-31",
       "meta": {
-        "rsi2": 2.16,
-        "ret2d_pct": -1.79,
-        "rs60_pct": 48.87,
-        "close": 2121.39990234375,
-        "atr14_wilder": 71.4
+        "rsi2": 0.94,
+        "ret2d_pct": -3.51,
+        "rs60_pct": 48.22,
+        "close": 2084.10009765625,
+        "atr14_wilder": 74.36
       }
     },
     {
-      "sym": "IGIL",
+      "sym": "NAVINFLUOR",
       "sleeve": "E2_C2f_Pullback",
       "priority": 1,
       "sort_key": [
-        2.986482515919718,
-        -0.03006867402439839,
-        "IGIL"
+        2.8859566527728475,
+        -0.054305200341005944,
+        "NAVINFLUOR"
       ],
-      "atr_val": 18.966912975357058,
-      "signal_date": "2026-12-30",
+      "atr_val": 347.73207545802126,
+      "signal_date": "2026-12-31",
       "meta": {
-        "rsi2": 2.99,
-        "ret2d_pct": -3.01,
-        "rs60_pct": 40.91,
-        "close": 445.1499938964844,
-        "atr14_wilder": 18.97
+        "rsi2": 2.89,
+        "ret2d_pct": -5.43,
+        "rs60_pct": 36.46,
+        "close": 11093.0,
+        "atr14_wilder": 347.73
       }
     }
   ],
   "top15_rs60": [
     "FORCEMOT",
     "ATHERENERG",
-    "SAILIFE",
-    "GLENMARK",
-    "DIVISLAB",
-    "NAVINFLUOR",
     "IGIL",
-    "LTTS",
+    "GLENMARK",
+    "SAILIFE",
+    "DIVISLAB",
     "ANGELONE",
-    "CRAFTSMAN",
-    "LAURUSLABS",
-    "MOTILALOFS",
     "GROWW",
+    "PPLPHARMA",
+    "NAVINFLUOR",
+    "THELEELA",
+    "CRAFTSMAN",
+    "MOTILALOFS",
     "HONASA",
-    "THELEELA"
+    "BSE"
   ],
   "closed_trades": [],
-  "last_bar_date": "2026-12-30",
-  "last_run": "2026-12-30 15:10:43 IST",
+  "last_bar_date": "2026-12-31",
+  "last_run": "2026-12-31 15:10:43 IST",
   "data_warnings": [],
   "benchmarks_6y": {
     "universe": "BROAD_UNION (175 Stocks)",
